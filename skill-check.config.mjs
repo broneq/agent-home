@@ -1,5 +1,5 @@
 // skill-check (bdk-skill-kit) for own plugins only. Targets come from the marketplace
-// entries with a relative ./src/plugins/<plugin> source (PRD R1.1); external plugins
+// entries with a relative ./src/plugins/<plugin> source; external plugins
 // are entries with a remote source and have no files here. A plugin directory without
 // an entry would never reach a machine, so it fails the check instead of being skipped.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
