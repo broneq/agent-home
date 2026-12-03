@@ -38,4 +38,4 @@ Scripts in plugins:
 - without dependencies: Node, `node:` modules only;
 - with a dependency: Deno, a `*.deno.mjs` file, `npm:package@exact-version` imports, the shebang `#!/usr/bin/env -S deno run --no-config` with minimal `--allow-*`.
 
-`pnpm install` installs the dependencies and the pre-commit hook (lefthook). Pre-commit runs all of the above on changed files; warnings block the commit just like errors.
+`pnpm install` installs the dependencies and the pre-commit hook (lefthook). Pre-commit runs all of the above on changed files; warnings block the commit just like errors. `pnpm verify` runs every check on the whole repo.

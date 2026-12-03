@@ -21,7 +21,8 @@
     "test": "node --test \"{src,scripts}/**/*.test.mjs\"",
     "test:deno": "deno test --no-config --permit-no-files --allow-read --allow-write \"{src,scripts}/**/*.test.deno.mjs\"",
     "skill-check": "skill-check",
-    "validate": "claude plugin validate ."
+    "validate": "claude plugin validate .",
+    "verify": "pnpm check && pnpm deps && pnpm test && pnpm test:deno && pnpm skill-check && pnpm validate"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.9",

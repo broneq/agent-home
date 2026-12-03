@@ -2,5 +2,11 @@
   "name": "agent-home",
   "description": "Personal plugins, kits and pinned third-party plugins.",
   "owner": { "name": "Przemysław Broniszewski" },
-  "plugins": []
+  "plugins": [
+    {
+      "name": "experimental",
+      "source": "./src/plugins/experimental",
+      "description": "Skills still being tried out before they move to a plugin of their own."
+    }
+  ]
 }
