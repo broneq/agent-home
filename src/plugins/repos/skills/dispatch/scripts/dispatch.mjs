@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-// Routes a zlecenie (a task for another repository) per docs/adr/0002:
+// Routes a cross-repo task (a task for another repository) per agent-home docs/adr/0007:
 // a running Capitan gets it, a repo with no session gets a new plain session,
 // a repo with any other session stops the dispatch.
 //
 //   dispatch.mjs --list                    print the repo map as JSON
 //   dispatch.mjs <repo> [--session <name>] [--dry-run] < text
-//                                          route the zlecenie read from stdin;
+//                                          route the task read from stdin;
 //                                          --session is this session's name, for
 //                                          the Origin line Capitan reports back to
 //
@@ -14,15 +14,14 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, realpathSync } from "node:fs";
 import { homedir } from "node:os";
-import { basename, dirname, join, resolve } from "node:path";
+import { basename, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 
-// scripts/ -> dispatch/ -> repos/ -> skills/ -> repo root. realpath follows the
-// ~/.claude/skills symlinks back into the agent-home checkout.
-const HOME_REPO = resolve(dirname(realpathSync(fileURLToPath(import.meta.url))), "../../../..");
+// agent-home lives at this path on every machine (its ADR 0004). A fixed path, not
+// one relative to this script, keeps working when the skill is copied into a project.
 const MAP_FILES = [
-  join(HOME_REPO, "REPOS.md"),
+  join(homedir(), "projects/agent-home/src/global/REPOS.md"),
   join(homedir(), ".config/agent-home/repos.local.md"),
 ];
 const PROMPT_TIMEOUT_MS = "60000";
@@ -203,7 +202,7 @@ function route(repoName, session, dryRun) {
   if (origin === target) {
     throw new DispatchError(
       "same-repo",
-      "the target is the current repository: this is not a zlecenie",
+      "the target is the current repository: this is not a cross-repo task",
     );
   }
   const originName =
@@ -211,7 +210,7 @@ function route(repoName, session, dryRun) {
   const originLine = `Origin: ${originName}, session ${session ?? "unknown"}, Herdr pane ${ownPane}`;
 
   const text = readFileSync(0, "utf8").trim();
-  if (!text) throw new DispatchError("empty", "the zlecenie text on stdin is empty");
+  if (!text) throw new DispatchError("empty", "the task text on stdin is empty");
 
   const sessions = herdr(["agent", "list"]).agents.filter(
     (a) => a.pane_id !== ownPane && commonDir(a.cwd) === target,
@@ -285,7 +284,7 @@ function main() {
   if (positionals.length !== 1) {
     throw new DispatchError(
       "usage",
-      "usage: dispatch.mjs --list | dispatch.mjs <repo> [--session <name>] [--dry-run] < zlecenie",
+      "usage: dispatch.mjs --list | dispatch.mjs <repo> [--session <name>] [--dry-run] < task",
     );
   }
   return route(positionals[0], values.session, Boolean(values["dry-run"]));

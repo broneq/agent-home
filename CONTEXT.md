@@ -65,5 +65,6 @@ Dokumenty pisane po angielsku (README, ADR-y) używają jednego stałego odpowie
 | Przypięcie          | pin                   |
 | Bump                | bump                  |
 | Sync                | sync                  |
+| Zlecenie            | cross-repo task       |
 | Instrukcje globalne | global instructions   |
 | Mapa repo           | repo map              |

@@ -1,7 +1,7 @@
 ---
 
 name: add-repo
-description: Adds the current repository to the owner's repo map (the list `dispatch` routes zlecenia by) - public entries in agent-home's REPOS.md, work-related ones in a local file outside git. Use when the user says "add this repo to the map", "add-repo", or dispatch reports an unknown repo that should be known.
+description: Adds the current repository to the owner's repo map (the list `dispatch` routes cross-repo tasks by) - public entries in agent-home's src/global/REPOS.md, work-related ones in a local file outside git. Use when the user says "add this repo to the map", "add-repo", or dispatch reports an unknown repo that should be known.
 allowed-tools: Bash(${CLAUDE_SKILL_DIR}/scripts/repo-info.sh)
 ---
 

@@ -3,11 +3,9 @@
 # files, one "key: value" per line. Run from anywhere inside the repository.
 set -eu
 
-# scripts/ -> add-repo/ -> repos/ -> skills/ -> agent-home root; -P follows the
-# ~/.claude/skills symlinks back into the checkout.
-here=$(cd -P "$(dirname "$0")" && pwd)
-home_repo=$(cd -P "$here/../../../.." && pwd)
-public_map="$home_repo/REPOS.md"
+# agent-home lives at this path on every machine (its ADR 0004). A fixed path, not
+# one relative to this script, keeps working when the skill is copied into a project.
+public_map="$HOME/projects/agent-home/src/global/REPOS.md"
 local_map="$HOME/.config/agent-home/repos.local.md"
 
 main=$(git worktree list --porcelain | sed -n '1s/^worktree //p')

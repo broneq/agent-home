@@ -1,30 +1,30 @@
 ---
 
 name: dispatch
-description: Sends a zlecenie (a task for another repository from the repo map) to that repository without leaving this session - to its running Capitan, to a new Claude Code session in its Herdr workspace, or stops when someone else already works there. Use when the user wants to hand off work, a fix or an idea to another repo, e.g. "zleć to do bdk", "dispatch this to capitan", "/dispatch mail-triage ...".
-argument-hint: "<repo> <zlecenie>"
+description: Sends a cross-repo task (a task for another repository from the repo map) to that repository without leaving this session - to its running Capitan, to a new Claude Code session in its Herdr workspace, or stops when someone else already works there. Use when the user wants to hand off work, a fix or an idea to another repo, e.g. "zleć to do bdk", "dispatch this to capitan", "/dispatch mail-triage ...".
+argument-hint: "<repo> <task>"
 allowed-tools: Bash(node ${CLAUDE_SKILL_DIR}/scripts/dispatch.mjs *), Bash(herdr agent get *)
 ---
 
 # Dispatch
 
-A zlecenie is a task for another repository from the repo map. Work inside the current repository is not a zlecenie: do it here, or let Capitan delegate it.
+A cross-repo task is a task for another repository from the repo map. Work inside the current repository is not a cross-repo task: do it here, or let Capitan delegate it.
 
 The script decides the route; you never pick one yourself:
 
-- **capitan**: a Capitan runs in the target repo. It opens the zlecenie as a task and sends `finished` back to this session.
+- **capitan**: a Capitan runs in the target repo. It opens the task as a task and sends `finished` back to this session.
 - **new-session**: no session runs there. A new Claude Code session starts in a new tab of the repo's Herdr workspace, in the main checkout.
 - **stop**: another session works there (even an idle one). Nothing is sent.
 
 ## Steps
 
 1. Find the target repository. When `$ARGUMENTS` or the conversation names it exactly, use that name. Otherwise run `node "${CLAUDE_SKILL_DIR}/scripts/dispatch.mjs" --list` and match by name and description; when two entries fit, ask the user.
-2. Write the zlecenie so it stands on its own: the receiving session has none of this conversation. State what to do, why, the facts and paths it needs, and what counts as done. Write it in the language the user uses with you. Do not start it with `/`.
-3. Take this session's name from the `This session is <name>` line of `ListAgents`. Send the zlecenie with the text in a quoted heredoc:
+2. Write the task so it stands on its own: the receiving session has none of this conversation. State what to do, why, the facts and paths it needs, and what counts as done. Write it in the language the user uses with you. Do not start it with `/`.
+3. Take this session's name from the `This session is <name>` line of `ListAgents`. Send the task with the text in a quoted heredoc:
 
    ```sh
    node "${CLAUDE_SKILL_DIR}/scripts/dispatch.mjs" <repo> --session <name> <<'EOF'
-   <zlecenie>
+   <task>
    EOF
    ```
 
@@ -35,4 +35,4 @@ The script decides the route; you never pick one yourself:
    - `stop`: list the sessions (pane, status, title) and tell the user to look at them. Do not send to them and do not start another session.
    - `error`: show `message`. For `missing-checkout` offer `git clone <source> <path>`, and dispatch again only after the user agrees.
 
-If the script fails while prompting (for example `timeout`), check the target with `herdr agent get <pane or agent>` before anything else. Never send the zlecenie again blindly: it may already be running.
+If the script fails while prompting (for example `timeout`), check the target with `herdr agent get <pane or agent>` before anything else. Never send the task again blindly: it may already be running.
