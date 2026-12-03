@@ -1,5 +1,9 @@
 {
   "name": "repos",
   "description": "Work across the owner's repositories: the repo map and cross-repo tasks.",
-  "author": { "name": "Przemysław Broniszewski" }
+  "author": {
+    "name": "Przemysław Broniszewski"
+  },
+  "homepage": "https://github.com/broneq/agent-home/tree/main/src/plugins/repos",
+  "repository": "https://github.com/broneq/agent-home"
 }

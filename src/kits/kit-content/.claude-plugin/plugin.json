@@ -4,5 +4,7 @@
   "author": {
     "name": "Przemysław Broniszewski"
   },
-  "dependencies": ["linkedin-skills", "last30days"]
+  "dependencies": ["linkedin-skills", "last30days"],
+  "homepage": "https://github.com/broneq/agent-home/tree/main/src/kits/kit-content",
+  "repository": "https://github.com/broneq/agent-home"
 }

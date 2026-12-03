@@ -33,7 +33,7 @@ Own plugins: `repos` (`dispatch`, `add-repo`), `media` (`nanobanana`), `experime
 New machine (normally done by `dotfiles`, [ADR 0004](docs/adr/0004-boundary-with-dotfiles.md)):
 
 ```sh
-git clone <remote> ~/projects/agent-home
+git clone https://github.com/broneq/agent-home.git ~/projects/agent-home
 ln -s ~/projects/agent-home/src/global/CLAUDE.md ~/.claude/CLAUDE.md
 claude plugin marketplace add ~/projects/agent-home
 claude plugin install home@agent-home

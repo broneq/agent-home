@@ -1,5 +1,9 @@
 {
   "name": "media",
   "description": "Images and other media generated through tools the owner is signed in to.",
-  "author": { "name": "Przemysław Broniszewski" }
+  "author": {
+    "name": "Przemysław Broniszewski"
+  },
+  "homepage": "https://github.com/broneq/agent-home/tree/main/src/plugins/media",
+  "repository": "https://github.com/broneq/agent-home"
 }

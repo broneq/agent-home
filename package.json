@@ -1,6 +1,12 @@
 {
   "name": "agent-home",
   "private": true,
+  "description": "Source of truth for working with agents in Claude Code: own plugins, pinned external plugins, kits and global instructions.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/broneq/agent-home.git"
+  },
+  "homepage": "https://github.com/broneq/agent-home#readme",
   "type": "module",
   "packageManager": "pnpm@12.11.2",
   "devEngines": {

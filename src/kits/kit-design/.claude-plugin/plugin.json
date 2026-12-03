@@ -4,5 +4,7 @@
   "author": {
     "name": "Przemysław Broniszewski"
   },
-  "dependencies": ["media", "broniszewski-design", "frontend-design", "ui-ux-pro-max"]
+  "dependencies": ["media", "broniszewski-design", "frontend-design", "ui-ux-pro-max"],
+  "homepage": "https://github.com/broneq/agent-home/tree/main/src/kits/kit-design",
+  "repository": "https://github.com/broneq/agent-home"
 }

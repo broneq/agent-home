@@ -4,5 +4,7 @@
   "author": {
     "name": "Przemysław Broniszewski"
   },
-  "dependencies": ["kit-dev", "kit-design", "kit-content"]
+  "dependencies": ["kit-dev", "kit-design", "kit-content"],
+  "homepage": "https://github.com/broneq/agent-home/tree/main/src/kits/home",
+  "repository": "https://github.com/broneq/agent-home"
 }
