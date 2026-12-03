@@ -1,7 +1,9 @@
 {
   "name": "agent-home",
   "description": "Personal plugins, kits and pinned third-party plugins.",
-  "owner": { "name": "Przemysław Broniszewski" },
+  "owner": {
+    "name": "Przemysław Broniszewski"
+  },
   "plugins": [
     {
       "name": "experimental",
@@ -17,6 +19,152 @@
       "name": "media",
       "source": "./src/plugins/media",
       "description": "Images and other media generated through tools the owner is signed in to."
+    },
+    {
+      "name": "bdk",
+      "source": {
+        "source": "github",
+        "repo": "broneq/bdk",
+        "ref": "main",
+        "sha": "390000568717c56b95cce5ef53e2e362f90c4c43"
+      },
+      "description": "Broneq Dev Kit: dev workflow skills, agents and hooks."
+    },
+    {
+      "name": "bdk-skill-kit",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/broneq/bdk.git",
+        "path": "plugins/bdk-skill-kit",
+        "ref": "bdk-skill-kit--v0.3.0",
+        "sha": "a120fe7c2648a13320f9293e16ee0683508e50bc"
+      },
+      "description": "skill-check validator and skill authoring guidance."
+    },
+    {
+      "name": "git-identity",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/broneq/bdk.git",
+        "path": "plugins/git-identity",
+        "ref": "git-identity--v0.2.0",
+        "sha": "7da9b964dd76fe2d6a41b0a426db30ddcb8b3358"
+      },
+      "description": "Binds a project to a GitHub account and a git commit identity."
+    },
+    {
+      "name": "capitan",
+      "source": {
+        "source": "github",
+        "repo": "broneq/capitan",
+        "ref": "release",
+        "sha": "ed4ff58af1805749b668bcfcc00fb2c2de7b8040"
+      },
+      "description": "Turns a session into an orchestrator delegating each task to its own agent, worktree and Herdr workspace."
+    },
+    {
+      "name": "mattpocock-skills",
+      "source": {
+        "source": "github",
+        "repo": "mattpocock/skills",
+        "ref": "main",
+        "sha": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
+      },
+      "description": "Matt Pocock's engineering skills: grilling, domain modeling, TDD, code review and more."
+    },
+    {
+      "name": "skill-creator",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/anthropics/claude-plugins-official.git",
+        "path": "plugins/skill-creator",
+        "ref": "main",
+        "sha": "e599fbcef8b361848e833ec5e3f5de10f450dac7"
+      },
+      "description": "Create, improve and evaluate skills."
+    },
+    {
+      "name": "frontend-design",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/anthropics/claude-plugins-official.git",
+        "path": "plugins/frontend-design",
+        "ref": "main",
+        "sha": "f8c5e7a1dcb71b10cb74586224b5401f3de5db28"
+      },
+      "description": "Distinctive, production-grade frontend design."
+    },
+    {
+      "name": "broniszewski-design",
+      "source": {
+        "source": "github",
+        "repo": "broneq/design-system",
+        "ref": "main",
+        "sha": "2406b3091ad9a40df7a814e638e2b6bb519b6c69"
+      },
+      "description": "On-brand LinkedIn graphics from the Broniszewski. design system."
+    },
+    {
+      "name": "last30days",
+      "source": {
+        "source": "github",
+        "repo": "mvanhorn/last30days-skill",
+        "ref": "main",
+        "sha": "349ca444b4fda466e74d471dffa2aff36bb997f1"
+      },
+      "description": "Research what people said about a topic in the last 30 days."
+    },
+    {
+      "name": "agent-skills",
+      "source": {
+        "source": "github",
+        "repo": "addyosmani/agent-skills",
+        "ref": "main",
+        "sha": "57d90c8b288b6d87787e6451f24af6e095ef4488"
+      },
+      "description": "Engineering skills for every phase: spec, plan, build, verify, review, ship."
+    },
+    {
+      "name": "linkedin-skills",
+      "source": {
+        "source": "github",
+        "repo": "sergebulaev/linkedin-skills",
+        "ref": "main",
+        "sha": "5c6192db54db24bf46fab8bbac32f7946daca970"
+      },
+      "description": "LinkedIn marketing skills: hooks, comments, humanizer, profile and content planning."
+    },
+    {
+      "name": "ui-ux-pro-max",
+      "source": {
+        "source": "github",
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "ref": "main",
+        "sha": "09170eec67eefd46a7ae85de61b40c194020f997"
+      },
+      "description": "UI/UX design knowledge base: styles, colors, typography, UX guidelines."
+    },
+    {
+      "name": "herdr",
+      "source": {
+        "source": "github",
+        "repo": "herdrdev/herdr",
+        "ref": "master",
+        "sha": "e8d7d9705a7a2c89cef4dd42079379f05685af87"
+      },
+      "description": "Control Herdr, the terminal multiplexer for coding agents (skill only).",
+      "strict": false
+    },
+    {
+      "name": "lavish",
+      "source": {
+        "source": "github",
+        "repo": "kunchenguid/lavish-axi",
+        "ref": "main",
+        "sha": "952b80866d6076773667e1b2ff2abe22eb79fd97"
+      },
+      "description": "Rich, reviewable HTML artifacts through the lavish-axi CLI (skill only).",
+      "strict": false
     }
   ]
 }
