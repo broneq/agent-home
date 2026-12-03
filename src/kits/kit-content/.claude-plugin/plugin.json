@@ -1,0 +1,8 @@
+{
+  "name": "kit-content",
+  "description": "Kit for writing and research: LinkedIn content and recent-discussion research.",
+  "author": {
+    "name": "Przemysław Broniszewski"
+  },
+  "dependencies": ["linkedin-skills", "last30days"]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "kit-design",
+  "description": "Kit for visual work: images, brand graphics and frontend design.",
+  "author": {
+    "name": "Przemysław Broniszewski"
+  },
+  "dependencies": ["media", "broniszewski-design", "frontend-design", "ui-ux-pro-max"]
+}

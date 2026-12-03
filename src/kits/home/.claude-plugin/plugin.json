@@ -1,0 +1,8 @@
+{
+  "name": "home",
+  "description": "Global kit: enabled on every machine in every project.",
+  "author": {
+    "name": "Przemysław Broniszewski"
+  },
+  "dependencies": ["kit-dev", "kit-design", "kit-content"]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "kit-dev",
+  "description": "Kit for software work: dev workflow, skills authoring, orchestration and cross-repo tasks.",
+  "author": {
+    "name": "Przemysław Broniszewski"
+  },
+  "dependencies": [
+    "bdk",
+    "bdk-skill-kit",
+    "capitan",
+    "git-identity",
+    "mattpocock-skills",
+    "agent-skills",
+    "skill-creator",
+    "herdr",
+    "lavish",
+    "repos",
+    "experimental"
+  ]
+}

@@ -165,6 +165,26 @@
       },
       "description": "Rich, reviewable HTML artifacts through the lavish-axi CLI (skill only).",
       "strict": false
+    },
+    {
+      "name": "kit-dev",
+      "source": "./src/kits/kit-dev",
+      "description": "Kit for software work: dev workflow, skills authoring, orchestration and cross-repo tasks."
+    },
+    {
+      "name": "kit-design",
+      "source": "./src/kits/kit-design",
+      "description": "Kit for visual work: images, brand graphics and frontend design."
+    },
+    {
+      "name": "kit-content",
+      "source": "./src/kits/kit-content",
+      "description": "Kit for writing and research: LinkedIn content and recent-discussion research."
+    },
+    {
+      "name": "home",
+      "source": "./src/kits/home",
+      "description": "Global kit: enabled on every machine in every project."
     }
   ]
 }
