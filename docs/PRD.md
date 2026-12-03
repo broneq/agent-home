@@ -76,6 +76,8 @@ Wynik etapu:
 
 Wszystko trafia do repo i jest podpięte globalnie. Brak podziału na projekty.
 
+Stan (2026-12-03): R1.1-R1.6 zrobione w repo; R1.7 (`pnpm sync`) sprawdzone na czystym `CLAUDE_CONFIG_DIR`. Kryteria akceptacji na Macu prywatnym czekają na przełączenie `dotfiles` (`docs/TODO-REMOTE-REPOS.md`).
+
 Wymagania:
 
 - **R1.1** Skille własne przeniesione ze starego projektu (sekcja 7), z testami i ewaluacjami. Przy przenoszeniu dopuszczalne ulepszenia, każde osobnym commitem. Razem z pierwszym pluginem: `skill-check.config.mjs` wyprowadza cele z wpisów `marketplace.json` o źródle względnym, a katalog w `src/plugins` bez wpisu jest błędem.

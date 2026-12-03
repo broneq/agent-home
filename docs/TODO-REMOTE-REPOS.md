@@ -6,7 +6,7 @@ Zmiany, których wymaga `agent-home`, ale które lądują poza tym repo. Każde 
 
 ### Przełączenie na marketplace `agent-home`
 
-Warunek startu: marketplace działa ręcznie na Macu prywatnym (etap 1).
+Warunek startu spełniony: `claude plugin install home@agent-home` i `pnpm sync` działają na czystym `CLAUDE_CONFIG_DIR` (etap 1).
 
 Robimy to jedną zmianą. Stary i nowy mechanizm nie mogą działać równolegle, bo `chezmoi apply` nadpisze symlink `~/.claude/CLAUDE.md` kopią.
 
@@ -21,7 +21,8 @@ Usunąć:
 - [ ] `home/dot_claude/CLAUDE.md` (kopia instrukcji globalnych).
 - [ ] `home/.chezmoiscripts/run_after_50-claude-skills.sh.tmpl` i `home/dot_agents/dot_skill-lock.json`.
 - [ ] Pozostałe wpisy `enabledPlugins` i `extraKnownMarketplaces` z `modify_settings.json.tmpl`.
-- [ ] Na maszynach ręcznie: stare wpisy z `~/.claude/settings.json` (merge w `jq` niczego nie kasuje), `~/.claude/skills/{herdr,lavish,nanobanana}`, `~/.agents/skills`.
+- [ ] Na maszynach ręcznie: stare wpisy z `~/.claude/settings.json` (merge w `jq` niczego nie kasuje), `~/.claude/skills/{herdr,lavish,nanobanana}` (`nanobanana` to zerwany symlink), `~/.agents/skills` (z `hf-cli`).
+- [ ] Na maszynach ręcznie: `claude plugin uninstall` pluginów ze starych marketplace'ów (`bdk`, `claude-plugins-official`, `broniszewski`, `last30days-skill`, `addy-agent-skills`, `linkedin-skills`, `ui-ux-pro-max-skill`, `caveman`) i `claude plugin marketplace remove` dla każdego z nich; inaczej skille są w sesji dwa razy.
 
 Zaktualizować:
 
@@ -38,8 +39,22 @@ Warunek startu spełniony: `nanobanana` używa `remove_watermark.deno.mjs` (ADR 
 - [ ] Pakiet i wpis `agent_hooks` w `packages.yaml`, hook dopisany do `retired.hooks`.
 - [ ] Na maszynach ręcznie: `~/.claude/RTK.md`.
 
-Import `@RTK.md` znika z instrukcji globalnych przy ich przenoszeniu do `agent-home`.
+Import `@RTK.md` już zniknął: `src/global/CLAUDE.md` go nie ma.
 
 ## Konto Claude
 
 - [ ] Wyłączyć synchronizację `mattpocock-skills` z konta (`~/.claude/plugins/synced/`), gdy plugin jest dostępny z marketplace'u `agent-home`.
+
+## `bdk`
+
+- [ ] Zmerge'ować PR broneq/bdk#447 (opcja `ignore` dla reguły `unused-files`). Po wydaniu `bdk-skill-kit` z tą opcją: w `agent-home` przesunąć przypięcie w `package.json` i włączyć `unused-files` z `ignore: ["evals/**", "**/*.test.mjs", "**/*.test.deno.mjs", "**/testdata/**"]`.
+- [ ] Marketplace `bdk` na `main` wskazuje zarchiwizowane repo `broneq/bdk-skill-kit` i `broneq/git-identity`; `agent-home` bierze oba pluginy jako `git-subdir` z monorepo.
+- [ ] git-identity jako jeden skill z podkomendami (wersja 1.0.0). Po wydaniu: przesunąć ref wpisu `git-identity` w `agent-home`.
+
+## Porządki z inwentaryzacji (stary `agent-home`)
+
+- [ ] `ai-tools`: usunąć `test-skill`.
+- [ ] `bdx`: usunąć `agent-lint` i `skill-lint` (zastąpione przez `skill-check`).
+- [ ] `ocean-recap-migration`: martwy fork `bdk`; usunąć skille albo całe repo.
+- [ ] `life`: usunąć 3 komendy refleksji.
+- [ ] `~/projects/tmp/agent-home`: zarchiwizować albo usunąć po przełączeniu `dotfiles`; cała treść jest już tutaj.

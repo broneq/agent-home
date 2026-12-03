@@ -17,9 +17,38 @@ docs/                             PRD, ADRs, tasks in other repos
 
 Tests (`*.test.mjs`, `*.test.deno.mjs`) and evals (`evals/`) live next to the skill they cover.
 
+## Plugins and kits
+
+| Kit           | Lists                                                                                                                                               |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `home`        | `kit-dev`, `kit-design`, `kit-content`: the global kit, installed on every machine                                                                  |
+| `kit-dev`     | `bdk`, `bdk-skill-kit`, `capitan`, `git-identity`, `mattpocock-skills`, `agent-skills`, `skill-creator`, `herdr`, `lavish`, `repos`, `experimental` |
+| `kit-design`  | `media`, `broniszewski-design`, `frontend-design`, `ui-ux-pro-max`                                                                                  |
+| `kit-content` | `linkedin-skills`, `last30days`                                                                                                                     |
+
+Own plugins: `repos` (`dispatch`, `add-repo`), `media` (`nanobanana`), `experimental`. Every other plugin is external, pinned in `marketplace.json` ([ADR 0002](docs/adr/0002-external-plugins-as-pinned-entries.md)).
+
+## Machine
+
+New machine (normally done by `dotfiles`, [ADR 0004](docs/adr/0004-boundary-with-dotfiles.md)):
+
+```sh
+git clone <remote> ~/projects/agent-home
+ln -s ~/projects/agent-home/src/global/CLAUDE.md ~/.claude/CLAUDE.md
+claude plugin marketplace add ~/projects/agent-home
+claude plugin install home@agent-home
+```
+
+Day to day:
+
+- **Edit an own skill**: the change is visible in the next session, uncommitted too. Own plugins are read in place from the repo (`claude plugin list --json` shows `readFromFolder`); the copy under `~/.claude/plugins/cache` only records the version.
+- **Add a plugin**: an entry in `marketplace.json` (external: with `ref` and `sha`), its name in a kit, then `pnpm sync`.
+- **Update external plugins**: `pnpm bump [--dry-run] [plugin...]` moves pins to the head of their refs and changes only `marketplace.json`; review the diff, commit, `pnpm sync`.
+- **Bring a machine to the repo state** (after `git pull` too): `pnpm sync [--dry-run]`. It installs the global kit, reinstalls external plugins whose commit differs from the pin, installs plugins added to a kit and uninstalls plugins no kit lists. It never changes pins and respects `CLAUDE_CONFIG_DIR`.
+
 ## Tools
 
-Required: Node >= 22.18, pnpm >= 12, shellcheck, Claude Code. Deno only for skills with a `*.deno.mjs` script.
+Required: Node >= 22.18, pnpm >= 12, shellcheck, Claude Code, Deno (the `nanobanana` skill and every `*.deno.mjs` script).
 
 Every rule has one owner ([ADR 0006](docs/adr/0006-quality-tools-and-import-boundaries.md)); the rules with their rationale are in the configuration comments.
 
