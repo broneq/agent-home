@@ -1,0 +1,86 @@
+// Biome is the only formatter and linter in this repo (ADR 0006). It owns rules that
+// can be judged inside one file; imports between files belong to dependency-cruiser.
+// Every enabled rule reports as an error and `--error-on-warnings` is always passed:
+// a diagnostic either blocks the commit or the rule is off.
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  // .gitkeep and other extensionless files are not Biome's to check.
+  "files": { "ignoreUnknown": true },
+  "formatter": { "indentStyle": "space", "lineWidth": 100 },
+  "linter": {
+    "rules": {
+      // Base set. Pinned by the Biome version in package.json, so it only changes with
+      // a visible dependency bump.
+      "preset": "recommended",
+      // No HTML or JSX in this repo.
+      "a11y": "off",
+      "complexity": {
+        // One function, one job: scripts here are CLIs that tend to grow a long main().
+        "noExcessiveCognitiveComplexity": "error",
+        // Recommended rules that default to "info", raised so they block.
+        "noExtraBooleanCast": "error",
+        "noFlatMapIdentity": "error",
+        "noUselessCatch": "error",
+        "noUselessConstructor": "error",
+        "noUselessContinue": "error",
+        "noUselessEmptyExport": "error",
+        "noUselessEscapeInRegex": "error",
+        "noUselessLabel": "error",
+        "noUselessLoneBlockStatements": "error",
+        "noUselessRename": "error",
+        "noUselessStringRaw": "error",
+        "noUselessSwitchCase": "error",
+        "noUselessTernary": "error",
+        "noUselessThisAlias": "error",
+        "noUselessUndefinedInitialization": "error",
+        "useFlatMap": "error",
+        "useIndexOf": "error",
+        "useLiteralKeys": "error"
+      },
+      "correctness": {
+        // Dead code: recommended as warnings, stated here because they are the rules
+        // most often hit.
+        "noUnusedFunctionParameters": "error",
+        "noUnusedImports": "error",
+        "noUnusedVariables": "error",
+        // A typo in a global is a runtime ReferenceError; nothing else here catches it
+        // because the scripts are plain .mjs without a type checker.
+        "noUndeclaredVariables": "error",
+        // Node ESM does not resolve extensionless relative imports.
+        "useImportExtensions": "error",
+        // Recommended, defaults to "info".
+        "useParseIntRadix": "error"
+      },
+      "nursery": {
+        // An un-awaited promise in a CLI script exits before the work is done.
+        "noFloatingPromises": "error"
+      },
+      "style": {
+        // Mutated parameters hide what the caller passed.
+        "noParameterAssign": "error",
+        // `node:` marks a builtin, which is what dependency-cruiser's "builtins only"
+        // rule for skills relies on being readable at a glance.
+        "useNodejsImportProtocol": "error",
+        // Tests use node:assert/strict so deepEqual means deepStrictEqual.
+        "useNodeAssertStrict": "error",
+        // Thrown non-Errors have no stack and break `catch (error) { error.message }`.
+        "useThrowOnlyError": "error",
+        // Recommended rules that default to "info".
+        "useArrayLiterals": "error",
+        "useExponentiationOperator": "error",
+        "useTemplate": "error"
+      },
+      "suspicious": {
+        // test.only / test.skip must not reach the repo: the suite would pass while
+        // running a fraction of itself.
+        "noFocusedTests": "error",
+        "noSkippedTests": "error",
+        // `async` without `await` is either a missing await or a misleading signature.
+        "useAwait": "error",
+        // An Error without a message is undiagnosable in a script's stderr.
+        "useErrorMessage": "error"
+      }
+    }
+  }
+}

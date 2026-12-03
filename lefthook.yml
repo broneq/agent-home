@@ -2,8 +2,11 @@ pre-commit:
   parallel: true
   commands:
     biome:
-      glob: "*.{js,mjs,json,jsonc,md}"
-      run: pnpm exec biome check --no-errors-on-unmatched {staged_files}
+      glob: "*.{js,mjs,json,jsonc,md,yml,yaml}"
+      run: pnpm exec biome check --error-on-warnings --no-errors-on-unmatched {staged_files}
+    deps:
+      glob: "{src/**/*.mjs,scripts/**/*.mjs,.dependency-cruiser.mjs,package.json}"
+      run: pnpm deps
     validate:
       glob: "{.claude-plugin/**,src/plugins/**,src/kits/**}"
       run: pnpm validate
@@ -13,6 +16,9 @@ pre-commit:
     tests:
       glob: "{src,scripts}/**/*.mjs"
       run: pnpm test
+    tests-deno:
+      glob: "src/**/*.deno.mjs"
+      run: pnpm test:deno
     shellcheck:
       glob: "*.sh"
       run: shellcheck {staged_files}

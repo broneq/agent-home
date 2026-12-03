@@ -11,22 +11,31 @@ Pojęcia: [`CONTEXT.md`](CONTEXT.md). Decyzje: [`docs/adr/`](docs/adr/). Zakres 
 src/plugins/<plugin>/skills/      pluginy własne; plugin jest prefiksem skilli
 src/kits/<zestaw>/                zestawy: home (globalny) i kit-* (tematyczne)
 src/global/                       instrukcje globalne (CLAUDE.md) i mapa repo (REPOS.md)
-scripts/                          skrypty repo
+scripts/                          skrypty repo; wspólny kod w scripts/lib
 docs/                             PRD, ADR-y, zadania w innych repo
 ```
 
-Testy (`*.test.mjs`) i ewaluacje (`evals/`) leżą przy skillu, którego dotyczą.
+Testy (`*.test.mjs`, `*.test.deno.mjs`) i ewaluacje (`evals/`) leżą przy skillu, którego dotyczą.
 
 ## Narzędzia
 
-Wymagane: Node >= 22.18, pnpm >= 12, shellcheck, Claude Code.
+Wymagane: Node >= 22.18, pnpm >= 12, shellcheck, Claude Code. Deno tylko dla skilli ze skryptem `*.deno.mjs`.
 
-| Polecenie                 | Co robi                                                           |
-| ------------------------- | ----------------------------------------------------------------- |
-| `pnpm install`            | Instaluje zależności i hook pre-commit (lefthook)                 |
-| `pnpm check` / `pnpm fix` | Biome: format i lint dla `*.mjs`, `*.json`, `*.md`                |
-| `pnpm validate`           | `claude plugin validate`: marketplace i pluginy                   |
-| `pnpm skill-check`        | Walidacja skilli własnych (`bdk-skill-kit`, przypięty do commita) |
-| `pnpm test`               | `node --test` dla skryptów                                        |
+Każda reguła ma jednego właściciela ([ADR 0006](docs/adr/0006-narzedzia-jakosci-i-granice-importow.md)); reguły z uzasadnieniem są w komentarzach konfiguracji.
 
-Pre-commit uruchamia wszystkie powyższe oraz shellcheck na zmienionych plikach.
+| Narzędzie                | Za co odpowiada                                                         | Konfiguracja              | Polecenie                 |
+| ------------------------ | ----------------------------------------------------------------------- | ------------------------- | ------------------------- |
+| Biome                    | Format i lint w obrębie pliku (`*.mjs`, JSON, YAML, Markdown)           | `biome.jsonc`             | `pnpm check` / `pnpm fix` |
+| dependency-cruiser       | Importy między plikami: skill, plugin, `scripts/lib`                    | `.dependency-cruiser.mjs` | `pnpm deps`               |
+| `skill-check`            | Kształt i treść skilli własnych (`bdk-skill-kit`, przypięty do commita) | `skill-check.config.mjs`  | `pnpm skill-check`        |
+| `claude plugin validate` | Marketplace i manifesty pluginów                                        | -                         | `pnpm validate`           |
+| shellcheck               | Skrypty `*.sh`                                                          | -                         | pre-commit                |
+| `node --test`            | Testy skryptów Node (`*.test.mjs`)                                      | -                         | `pnpm test`               |
+| `deno test`              | Testy skryptów Deno (`*.test.deno.mjs`)                                 | -                         | `pnpm test:deno`          |
+
+Skrypty w pluginach:
+
+- bez zależności: Node, tylko moduły `node:`;
+- z zależnością: Deno, plik `*.deno.mjs`, importy `npm:pakiet@dokładna-wersja`, shebang `#!/usr/bin/env -S deno run --no-config` z minimalnymi `--allow-*`.
+
+`pnpm install` instaluje zależności i hook pre-commit (lefthook). Pre-commit uruchamia wszystkie powyższe na zmienionych plikach; ostrzeżenia blokują commit tak samo jak błędy.

@@ -68,7 +68,7 @@ Do rozstrzygnięcia:
 
 Wynik etapu:
 
-- ADR-y dla A1-A8, szkic dla A9.
+- ADR-y dla A1-A8 i A10, szkic dla A9.
 - Szkielet repo z narzędziami z sekcji 8, pre-commit działa na pustym repo.
 - `README.md` z układem katalogów.
 
@@ -162,18 +162,18 @@ Dokumenty do przejrzenia, nie do kopiowania 1:1: `DIRECTION.md`, `GLOSSARY.md`, 
 
 ## 8. Narzędzia
 
-| Narzędzie                       | Rola                                               | Stan w starym projekcie    |
-| ------------------------------- | -------------------------------------------------- | -------------------------- |
-| pnpm, blokada npm i yarn        | Menedżer pakietów (`packageManager`, `devEngines`) | Jest                       |
-| lefthook                        | Pre-commit                                         | Jest                       |
-| `node --test`                   | Testy skryptów w skillach                          | Jest                       |
-| `skill-check` (`bdk-skill-kit`) | Walidacja skilli                                   | Jest, przypięty do commita |
-| shellcheck                      | Skrypty shell                                      | Jest                       |
-| oxlint                          | Linter                                             | Planowany                  |
-| Biome                           | Formatter (`*.mjs`, `*.json`, `*.md`)              | Planowany                  |
-| dependency-cruiser              | Granice: skill nie importuje z innego skilla       | Planowany                  |
+| Narzędzie                       | Rola                                                  |
+| ------------------------------- | ----------------------------------------------------- |
+| pnpm, blokada npm i yarn        | Menedżer pakietów (`packageManager`, `devEngines`)    |
+| lefthook                        | Pre-commit                                            |
+| Biome                           | Formatter i linter (`*.mjs`, JSON, YAML, Markdown)    |
+| dependency-cruiser              | Granice importów: skill, plugin, `scripts/lib`        |
+| `skill-check` (`bdk-skill-kit`) | Walidacja skilli, przypięty do commita                |
+| shellcheck                      | Skrypty shell                                         |
+| `node --test`                   | Testy skryptów Node                                   |
+| Deno                            | Runtime i testy skryptów pluginów z zależnościami npm |
 
-Ostateczny zestaw w etapie 0 (A10). Dopuszczalne inne narzędzia, jeśli zastępują kilka z listy.
+Zestaw rozstrzygnięty w etapie 0 (A10): ADR 0006. oxlint odpadł, bo Biome pełni obie role.
 
 ## 9. Ryzyka
 

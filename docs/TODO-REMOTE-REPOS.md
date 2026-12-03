@@ -27,6 +27,12 @@ Zaktualizować:
 
 - [ ] Regułę `.claude/rules/claude-config-sync.md`: lista pluginów żyje w `agent-home`, `dotfiles` instaluje tylko zestaw globalny; zakaz `claude plugin install` zawężony do tego jednego wyjątku.
 
+### Instalacja `deno`
+
+Warunek startu: w `agent-home` istnieje pierwszy skrypt `*.deno.mjs` (ADR 0006).
+
+- [ ] Pakiet `deno` w `packages.yaml`.
+
 ### Usunięcie `rtk`
 
 - [ ] Pakiet i wpis `agent_hooks` w `packages.yaml`, hook dopisany do `retired.hooks`.
