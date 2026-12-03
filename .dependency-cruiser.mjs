@@ -99,6 +99,16 @@ export default {
       to: { path: "^scripts/", pathNot: "^scripts/lib/" },
     },
     {
+      name: "plan-is-pure",
+      comment:
+        "Plan modules (scripts/lib/plan*.mjs) compute bump and sync from plain data " +
+        "(ADR 0005); git, the Claude CLI and files stay in the callers, so the plan is " +
+        "what tests cover without fakes. No builtins, no packages, no other modules.",
+      severity: "error",
+      from: { path: "^scripts/lib/plan[^/]*\\.mjs$", pathNot: TEST },
+      to: {},
+    },
+    {
       name: "lib-needs-two-consumers",
       comment:
         "Code with one consumer is not shared: move it next to that consumer. " +

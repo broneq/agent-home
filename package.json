@@ -22,6 +22,8 @@
     "test:deno": "deno test --no-config --permit-no-files --allow-read --allow-write $(find src -name '*.test.deno.mjs')",
     "skill-check": "skill-check",
     "validate": "claude plugin validate .",
+    "bump": "node scripts/bump.mjs",
+    "sync": "node scripts/sync.mjs",
     "verify": "pnpm check && pnpm deps && pnpm test && pnpm test:deno && pnpm skill-check && pnpm validate"
   },
   "devDependencies": {
