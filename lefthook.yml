@@ -11,7 +11,7 @@ pre-commit:
       glob: "{.claude-plugin/**,src/plugins/**,src/kits/**}"
       run: pnpm validate
     skill-check:
-      glob: "{src/plugins/**,skill-check.config.mjs,package.json}"
+      glob: "{src/plugins/**,.claude-plugin/marketplace.json,skill-check.config.mjs,package.json}"
       run: pnpm skill-check
     tests:
       glob: "{src,scripts}/**/*.mjs"

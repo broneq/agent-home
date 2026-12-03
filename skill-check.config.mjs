@@ -1,10 +1,27 @@
-// skill-check (bdk-skill-kit) for own plugins only: every src/plugins/<plugin>/skills
-// is a target dir. External plugins are marketplace entries, not files in this repo.
-import { existsSync, readdirSync } from "node:fs";
+// skill-check (bdk-skill-kit) for own plugins only. Targets come from the marketplace
+// entries with a relative ./src/plugins/<plugin> source (PRD R1.1); external plugins
+// are entries with a remote source and have no files here. A plugin directory without
+// an entry would never reach a machine, so it fails the check instead of being skipped.
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 
-const dirs = readdirSync(new URL("./src/plugins", import.meta.url), { withFileTypes: true })
-  .filter((entry) => entry.isDirectory())
-  .map((entry) => `src/plugins/${entry.name}/skills`)
+const OWN_SOURCE = /^\.\/src\/plugins\/([^/]+)$/;
+
+const marketplace = JSON.parse(
+  readFileSync(new URL("./.claude-plugin/marketplace.json", import.meta.url), "utf8"),
+);
+const listed = marketplace.plugins
+  .map((entry) => (typeof entry.source === "string" ? OWN_SOURCE.exec(entry.source)?.[1] : null))
+  .filter((name) => name != null);
+
+const unlisted = readdirSync(new URL("./src/plugins", import.meta.url), { withFileTypes: true })
+  .filter((entry) => entry.isDirectory() && !listed.includes(entry.name))
+  .map((entry) => `src/plugins/${entry.name}`);
+if (unlisted.length > 0) {
+  throw new Error(`No marketplace.json entry for: ${unlisted.join(", ")}`);
+}
+
+const dirs = listed
+  .map((name) => `src/plugins/${name}/skills`)
   .filter((dir) => existsSync(new URL(`./${dir}`, import.meta.url)));
 
 export default {
