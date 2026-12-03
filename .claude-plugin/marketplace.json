@@ -7,6 +7,11 @@
       "name": "experimental",
       "source": "./src/plugins/experimental",
       "description": "Skills still being tried out before they move to a plugin of their own."
+    },
+    {
+      "name": "repos",
+      "source": "./src/plugins/repos",
+      "description": "Work across the owner's repositories: the repo map and cross-repo tasks."
     }
   ]
 }

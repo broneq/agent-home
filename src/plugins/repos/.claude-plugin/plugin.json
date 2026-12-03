@@ -1,0 +1,5 @@
+{
+  "name": "repos",
+  "description": "Work across the owner's repositories: the repo map and cross-repo tasks.",
+  "author": { "name": "Przemysław Broniszewski" }
+}
