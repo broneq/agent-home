@@ -51,3 +51,19 @@ _Avoid_: lokalny CLAUDE.md
 **Mapa repo**:
 Spis repozytoriów właściciela (nazwa, opis, ścieżka, źródło klonowania) czytany na żądanie, nie ładowany w każdej sesji. Jednostką jest repo; projekty w podkatalogach są opisane we wpisie swojego repo.
 _Avoid_: rejestr repo, wskaźniki, mapa projektów
+
+## Odpowiedniki angielskie
+
+Dokumenty pisane po angielsku (README, ADR-y) używają jednego stałego odpowiednika każdego pojęcia.
+
+| Pojęcie             | Odpowiednik angielski |
+| ------------------- | --------------------- |
+| Plugin własny       | own plugin            |
+| Plugin zewnętrzny   | external plugin       |
+| Zestaw              | kit                   |
+| Zestaw globalny     | global kit            |
+| Przypięcie          | pin                   |
+| Bump                | bump                  |
+| Sync                | sync                  |
+| Instrukcje globalne | global instructions   |
+| Mapa repo           | repo map              |

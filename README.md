@@ -1,41 +1,41 @@
 # agent-home
 
-Źródło prawdy do pracy z agentami w Claude Code: pluginy własne, przypięte pluginy zewnętrzne, instrukcje globalne i mapa repo. Repo jest publiczne; wpisy firmowe mapy repo leżą poza nim, w `~/.config/agent-home/`.
+Source of truth for working with agents in Claude Code: own plugins, pinned external plugins, global instructions and the repo map. The repo is public; company entries of the repo map live outside it, in `~/.config/agent-home/`.
 
-Pojęcia: [`CONTEXT.md`](CONTEXT.md). Decyzje: [`docs/adr/`](docs/adr/). Zakres i etapy: [`docs/PRD.md`](docs/PRD.md).
+Terms: [`CONTEXT.md`](CONTEXT.md). Decisions: [`docs/adr/`](docs/adr/). Scope and stages: [`docs/PRD.md`](docs/PRD.md).
 
-## Układ
+## Layout
 
 ```
-.claude-plugin/marketplace.json   marketplace i lockfile pluginów zewnętrznych
-src/plugins/<plugin>/skills/      pluginy własne; plugin jest prefiksem skilli
-src/kits/<zestaw>/                zestawy: home (globalny) i kit-* (tematyczne)
-src/global/                       instrukcje globalne (CLAUDE.md) i mapa repo (REPOS.md)
-scripts/                          skrypty repo; wspólny kod w scripts/lib
-docs/                             PRD, ADR-y, zadania w innych repo
+.claude-plugin/marketplace.json   marketplace and lockfile of external plugins
+src/plugins/<plugin>/skills/      own plugins; the plugin is the skill prefix
+src/kits/<kit>/                   kits: home (global) and kit-* (thematic)
+src/global/                       global instructions (CLAUDE.md) and repo map (REPOS.md)
+scripts/                          repo scripts; shared code in scripts/lib
+docs/                             PRD, ADRs, tasks in other repos
 ```
 
-Testy (`*.test.mjs`, `*.test.deno.mjs`) i ewaluacje (`evals/`) leżą przy skillu, którego dotyczą.
+Tests (`*.test.mjs`, `*.test.deno.mjs`) and evals (`evals/`) live next to the skill they cover.
 
-## Narzędzia
+## Tools
 
-Wymagane: Node >= 22.18, pnpm >= 12, shellcheck, Claude Code. Deno tylko dla skilli ze skryptem `*.deno.mjs`.
+Required: Node >= 22.18, pnpm >= 12, shellcheck, Claude Code. Deno only for skills with a `*.deno.mjs` script.
 
-Każda reguła ma jednego właściciela ([ADR 0006](docs/adr/0006-narzedzia-jakosci-i-granice-importow.md)); reguły z uzasadnieniem są w komentarzach konfiguracji.
+Every rule has one owner ([ADR 0006](docs/adr/0006-quality-tools-and-import-boundaries.md)); the rules with their rationale are in the configuration comments.
 
-| Narzędzie                | Za co odpowiada                                                         | Konfiguracja              | Polecenie                 |
-| ------------------------ | ----------------------------------------------------------------------- | ------------------------- | ------------------------- |
-| Biome                    | Format i lint w obrębie pliku (`*.mjs`, JSON, YAML, Markdown)           | `biome.jsonc`             | `pnpm check` / `pnpm fix` |
-| dependency-cruiser       | Importy między plikami: skill, plugin, `scripts/lib`                    | `.dependency-cruiser.mjs` | `pnpm deps`               |
-| `skill-check`            | Kształt i treść skilli własnych (`bdk-skill-kit`, przypięty do commita) | `skill-check.config.mjs`  | `pnpm skill-check`        |
-| `claude plugin validate` | Marketplace i manifesty pluginów                                        | -                         | `pnpm validate`           |
-| shellcheck               | Skrypty `*.sh`                                                          | -                         | pre-commit                |
-| `node --test`            | Testy skryptów Node (`*.test.mjs`)                                      | -                         | `pnpm test`               |
-| `deno test`              | Testy skryptów Deno (`*.test.deno.mjs`)                                 | -                         | `pnpm test:deno`          |
+| Tool                     | Responsible for                                                  | Configuration             | Command                   |
+| ------------------------ | ---------------------------------------------------------------- | ------------------------- | ------------------------- |
+| Biome                    | Format and lint within a file (`*.mjs`, JSON, YAML, Markdown)    | `biome.jsonc`             | `pnpm check` / `pnpm fix` |
+| dependency-cruiser       | Imports between files: skill, plugin, `scripts/lib`              | `.dependency-cruiser.mjs` | `pnpm deps`               |
+| `skill-check`            | Shape and content of own skills (`bdk-skill-kit`, pinned commit) | `skill-check.config.mjs`  | `pnpm skill-check`        |
+| `claude plugin validate` | Marketplace and plugin manifests                                 | -                         | `pnpm validate`           |
+| shellcheck               | `*.sh` scripts                                                   | -                         | pre-commit                |
+| `node --test`            | Tests of Node scripts (`*.test.mjs`)                             | -                         | `pnpm test`               |
+| `deno test`              | Tests of Deno scripts (`*.test.deno.mjs`)                        | -                         | `pnpm test:deno`          |
 
-Skrypty w pluginach:
+Scripts in plugins:
 
-- bez zależności: Node, tylko moduły `node:`;
-- z zależnością: Deno, plik `*.deno.mjs`, importy `npm:pakiet@dokładna-wersja`, shebang `#!/usr/bin/env -S deno run --no-config` z minimalnymi `--allow-*`.
+- without dependencies: Node, `node:` modules only;
+- with a dependency: Deno, a `*.deno.mjs` file, `npm:package@exact-version` imports, the shebang `#!/usr/bin/env -S deno run --no-config` with minimal `--allow-*`.
 
-`pnpm install` instaluje zależności i hook pre-commit (lefthook). Pre-commit uruchamia wszystkie powyższe na zmienionych plikach; ostrzeżenia blokują commit tak samo jak błędy.
+`pnpm install` installs the dependencies and the pre-commit hook (lefthook). Pre-commit runs all of the above on changed files; warnings block the commit just like errors.
