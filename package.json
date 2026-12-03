@@ -1,0 +1,29 @@
+{
+  "name": "agent-home",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.11.2",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": ">=12",
+      "onFail": "error"
+    }
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "prepare": "lefthook install",
+    "check": "biome check .",
+    "fix": "biome check --write .",
+    "test": "node --test \"{src,scripts}/**/*.test.mjs\"",
+    "skill-check": "skill-check",
+    "validate": "claude plugin validate ."
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9",
+    "bdk-skill-kit": "github:broneq/bdk#a120fe7c2648a13320f9293e16ee0683508e50bc&path:/plugins/bdk-skill-kit",
+    "lefthook": "2.2.4"
+  }
+}
