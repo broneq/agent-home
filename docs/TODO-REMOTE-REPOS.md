@@ -29,7 +29,7 @@ Zaktualizować:
 
 ### Instalacja `deno`
 
-Warunek startu: w `agent-home` istnieje pierwszy skrypt `*.deno.mjs` (ADR 0006).
+Warunek startu spełniony: `nanobanana` używa `remove_watermark.deno.mjs` (ADR 0006). Bez `deno` skill kończy się kodem 1.
 
 - [ ] Pakiet `deno` w `packages.yaml`.
 

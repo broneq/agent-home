@@ -12,6 +12,11 @@
       "name": "repos",
       "source": "./src/plugins/repos",
       "description": "Work across the owner's repositories: the repo map and cross-repo tasks."
+    },
+    {
+      "name": "media",
+      "source": "./src/plugins/media",
+      "description": "Images and other media generated through tools the owner is signed in to."
     }
   ]
 }

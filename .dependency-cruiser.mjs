@@ -12,7 +12,10 @@ const TEST = "\\.test(\\.deno)?\\.mjs$";
 // inline (`npm:name@1.2.3`), so it needs no install step and survives being copied.
 const DENO_SCRIPT = "\\.deno\\.mjs$";
 const NPM_SPECIFIER = "^npm:";
-const NPM_SPECIFIER_PINNED = "@\\d+\\.\\d+\\.\\d+(/|$)";
+// Exact version, or an exact prerelease (@techstark/opencv-js publishes only
+// `x.y.z-release.n`); a range or a dist-tag never matches. Two flat patterns because
+// dependency-cruiser rejects a quantifier nested in an optional group as unsafe.
+const NPM_SPECIFIER_PINNED = ["@\\d+\\.\\d+\\.\\d+(/|$)", "@\\d+\\.\\d+\\.\\d+-[0-9A-Za-z.]+$"];
 const NPM_TYPES = [
   "npm",
   "npm-dev",

@@ -82,5 +82,12 @@
         "useErrorMessage": "error"
       }
     }
-  }
+  },
+  "overrides": [
+    {
+      // Plugin scripts with a dependency run under Deno (ADR 0006): its global is real there.
+      "includes": ["**/*.deno.mjs"],
+      "javascript": { "globals": ["Deno"] }
+    }
+  ]
 }

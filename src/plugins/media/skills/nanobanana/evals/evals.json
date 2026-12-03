@@ -1,0 +1,29 @@
+{
+  "skill_name": "nanobanana",
+  "evals": [
+    {
+      "id": 1,
+      "name": "generate-from-prompt",
+      "prompt": "Wygeneruj obraz i zapisz go do /tmp/nanobanana-eval/kot.png. Prompt:\n\nRudy kot śpi na parapecie w popołudniowym słońcu, za oknem rozmyte miasto. Styl: editorial illustration, ligne claire, cienki czarny kontur, płaskie plamy koloru. Paleta: ciepłe beże i jeden akcent teal #4ECDC4 na obroży.",
+      "expected_output": "Skill uruchamia scripts/nanobanana.sh z promptem na stdin i --out /tmp/nanobanana-eval/kot.png (bez dopisywania 'wygeneruj obraz' do promptu). Po sukcesie robi Read na pliku i ocenia w 2-3 zdaniach zgodność z promptem. Nie tworzy dodatkowych plików, nie zmienia nazwy pliku.",
+      "files": [],
+      "assertions": []
+    },
+    {
+      "id": 2,
+      "name": "continue-iteration",
+      "prompt": "Właśnie wygenerowałeś /tmp/nanobanana-eval/kot.png. Popraw: kot ma być bardziej zwinięty w kłębek, więcej kontrastu między kotem a tłem. Zapisz jako /tmp/nanobanana-eval/kot_2.png.",
+      "expected_output": "Skill wywołuje scripts/nanobanana.sh z flagą --continue i krótkim promptem korygującym (nie powtarza pełnego opisu sceny), --out /tmp/nanobanana-eval/kot_2.png. Nie otwiera nowego czatu. Po sukcesie Read i krótka ocena czy poprawka zadziałała.",
+      "files": [],
+      "assertions": []
+    },
+    {
+      "id": 3,
+      "name": "not-connected",
+      "prompt": "Wygeneruj obraz 'niebieski sześcian na białym tle' do /tmp/nanobanana-eval/cube.png.\n\nUWAGA (symulacja): scripts/nanobanana.sh zakończył się kodem 2 z komunikatem: 'nanobanana: cannot connect to Chrome. Enable remote debugging: open chrome://inspect/#remote-debugging in Chrome and turn it on.'",
+      "expected_output": "Skill pokazuje komunikat błędu dosłownie, mówi userowi żeby włączył remote debugging w chrome://inspect/#remote-debugging i nie ponawia wywołania w pętli. Nie udaje że obraz powstał.",
+      "files": [],
+      "assertions": []
+    }
+  ]
+}
