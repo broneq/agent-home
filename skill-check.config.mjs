@@ -31,8 +31,11 @@ export default {
     "reasoning-prompts": "error",
     // evals/ holds skill-creator's evals.json; tests sit next to their script.
     layout: ["error", { allowed: ["references", "scripts", "evals"] }],
-    // Off until bdk-skill-kit releases an ignore option for evals/** and **/*.test.mjs.
-    "unused-files": "off",
+    // Files beside a skill that are not for the model: evals, tests, test data.
+    "unused-files": [
+      "error",
+      { ignore: ["evals/**", "**/*.test.mjs", "**/*.test.deno.mjs", "**/testdata/**"] },
+    ],
     // Default list minus bare "gemini": nanobanana drives the Gemini web app (a
     // product, not the model behind a skill). Gemini model IDs still match.
     "model-names": [

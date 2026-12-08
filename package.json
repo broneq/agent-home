@@ -34,7 +34,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.9",
-    "bdk-skill-kit": "github:broneq/bdk#a120fe7c2648a13320f9293e16ee0683508e50bc&path:/plugins/bdk-skill-kit",
+    "bdk-skill-kit": "github:broneq/bdk#df5bfdd98cab1be340116701ac43a355a3f0ff89&path:/plugins/bdk-skill-kit",
     "dependency-cruiser": "18.9.0",
     "lefthook": "2.2.4"
   }

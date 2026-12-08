@@ -23,10 +23,11 @@
     {
       "name": "bdk",
       "source": {
-        "source": "github",
-        "repo": "broneq/bdk",
-        "ref": "main",
-        "sha": "390000568717c56b95cce5ef53e2e362f90c4c43"
+        "source": "git-subdir",
+        "url": "https://github.com/broneq/bdk.git",
+        "path": "plugins/bdk",
+        "ref": "release",
+        "sha": "c7b95a7b1b3d0bed6b99c4ca92dbd5912c076e86"
       },
       "description": "Broneq Dev Kit: dev workflow skills, agents and hooks."
     },
@@ -36,8 +37,8 @@
         "source": "git-subdir",
         "url": "https://github.com/broneq/bdk.git",
         "path": "plugins/bdk-skill-kit",
-        "ref": "bdk-skill-kit--v0.3.0",
-        "sha": "a120fe7c2648a13320f9293e16ee0683508e50bc"
+        "ref": "release",
+        "sha": "df5bfdd98cab1be340116701ac43a355a3f0ff89"
       },
       "description": "skill-check validator and skill authoring guidance."
     },
@@ -47,8 +48,8 @@
         "source": "git-subdir",
         "url": "https://github.com/broneq/bdk.git",
         "path": "plugins/git-identity",
-        "ref": "git-identity--v0.2.0",
-        "sha": "7da9b964dd76fe2d6a41b0a426db30ddcb8b3358"
+        "ref": "release",
+        "sha": "9541edf68a99e96e3aac5b9bf26a85f6a3243fe6"
       },
       "description": "Binds a project to a GitHub account and a git commit identity."
     },

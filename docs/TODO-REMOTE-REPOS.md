@@ -15,7 +15,6 @@ Zmiany, których wymaga `agent-home`, ale które lądują poza tym repo. Każde 
 
 ## `bdk`
 
-- [ ] Zmerge'ować PR broneq/bdk#447 (opcja `ignore` dla reguły `unused-files`). Po wydaniu `bdk-skill-kit` z tą opcją: w `agent-home` przesunąć przypięcie w `package.json` i włączyć `unused-files` z `ignore: ["evals/**", "**/*.test.mjs", "**/*.test.deno.mjs", "**/testdata/**"]`.
 - [ ] Marketplace `bdk` na `main` wskazuje zarchiwizowane repo `broneq/bdk-skill-kit` i `broneq/git-identity`; `agent-home` bierze oba pluginy jako `git-subdir` z monorepo.
 - [ ] git-identity jako jeden skill z podkomendami (wersja 1.0.0). Po wydaniu: przesunąć ref wpisu `git-identity` w `agent-home`.
 
