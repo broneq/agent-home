@@ -27,7 +27,7 @@
         "url": "https://github.com/broneq/bdk.git",
         "path": "plugins/bdk",
         "ref": "release",
-        "sha": "c7b95a7b1b3d0bed6b99c4ca92dbd5912c076e86"
+        "sha": "3acba835409e8c0963c80d9dbe5566eb2b226d08"
       },
       "description": "Broneq Dev Kit: dev workflow skills, agents and hooks."
     },
