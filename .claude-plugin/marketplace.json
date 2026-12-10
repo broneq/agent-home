@@ -59,7 +59,7 @@
         "source": "github",
         "repo": "broneq/capitan",
         "ref": "release",
-        "sha": "ed4ff58af1805749b668bcfcc00fb2c2de7b8040"
+        "sha": "ac3bc8bdc214569b1a2d4b2ecdccfd995fa4a918"
       },
       "description": "Turns a session into an orchestrator delegating each task to its own agent, worktree and Herdr workspace."
     },
