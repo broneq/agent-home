@@ -6,7 +6,9 @@
   "$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
   "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
   // .gitkeep and other extensionless files are not Biome's to check.
-  "files": { "ignoreUnknown": true },
+  // Eval prompts and graders carry regular expressions in front matter. Biome reads front
+  // matter as Markdown text and rewrites it (`*` becomes `_`), which breaks the grader.
+  "files": { "ignoreUnknown": true, "includes": ["**", "!src/plugins/*/evals/**/*.md"] },
   "formatter": { "indentStyle": "space", "lineWidth": 100 },
   "linter": {
     "rules": {

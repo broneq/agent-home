@@ -20,15 +20,23 @@ if (unlisted.length > 0) {
   throw new Error(`No marketplace.json entry for: ${unlisted.join(", ")}`);
 }
 
-const dirs = listed
-  .map((name) => `src/plugins/${name}/skills`)
-  .filter((dir) => existsSync(new URL(`./${dir}`, import.meta.url)));
+// One target per kind that has files: skill-check rejects a directory that does not exist.
+const targets = ["skills", "agents"]
+  .map((kind) => ({
+    kind,
+    dirs: listed
+      .map((name) => `src/plugins/${name}/${kind}`)
+      .filter((dir) => existsSync(new URL(`./${dir}`, import.meta.url))),
+  }))
+  .filter(({ dirs }) => dirs.length > 0);
 
 export default {
-  targets: dirs.length > 0 ? [{ kind: "skills", dirs }] : [],
+  targets,
   rules: {
     "description-front-loaded": "error",
     "reasoning-prompts": "error",
+    // Without a model an agent runs on the session's model, whatever it costs.
+    "require-model": "error",
     // evals/ holds skill-creator's evals.json; tests sit next to their script.
     layout: ["error", { allowed: ["references", "scripts", "evals"] }],
     // Files beside a skill that are not for the model: evals, tests, test data.

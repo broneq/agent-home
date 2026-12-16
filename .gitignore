@@ -1,3 +1,13 @@
 node_modules/
 tmp/
 .lavish/
+
+# claude plugin eval output
+src/plugins/*/evals/results/
+/.idea/inspectionProfiles/profiles_settings.xml
+/.idea/inspectionProfiles/Project_Default.xml
+/.idea/.gitignore
+/.idea/agent-home.iml
+/.idea/modules.xml
+/.idea/MypyPlugin.xml
+/.idea/vcs.xml
