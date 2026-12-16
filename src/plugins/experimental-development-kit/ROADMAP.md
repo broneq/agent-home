@@ -13,10 +13,24 @@ Left out on purpose; add one only when its absence hurts:
 
 - **Detecting that the code changed after a note was written.** A note is stale only when its topic was explored again. Notes serve one task, mostly before its code changes.
 - **Splitting a request into topics.** One call is one topic and one agent, so the caller stays in control.
-- **A CLI or a script for the index.** Notes never change, so each agent appends its own row.
+- **A CLI or a script for the index.** Notes never change, so the main session only appends a row.
 - **Running the application**, for example to see a screen. The agent only reads code.
 
 To watch: the model choosing the built-in `Explore` agent instead of the skill.
+
+## Web research: on trial
+
+The `web-research` skill and the `web-researcher` agent share the notes of a task with `explore`. The owner decides whether they stay, after using them on real tasks.
+
+Left out on purpose; add one only when its absence hurts:
+
+- **Separate skills or agents for documentation and for choices.** One agent picks the sources by the kind of question. Split it when evals show one kind is weak.
+- **A library of notes shared between tasks.** It would need rules for versions and age.
+- **Context7.** Add it when the built-in tools fail to find the documentation of the right version.
+- **`/deep-research`.** The skill never starts it.
+- **A hook on the agent's tools** ([ADR 0003](docs/adr/0003-research-agents-without-bash.md)).
+
+To watch: the model choosing `mattpocock-skills:research` instead of the skill.
 
 ## Later
 

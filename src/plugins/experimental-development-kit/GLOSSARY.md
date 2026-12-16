@@ -17,9 +17,9 @@ The piece of work that notes belong to, named by the user. It may match a branch
 _Avoid_: change, run, ticket
 
 **Note**:
-The saved answer to one topic explored in the codebase for a **task**. It is never changed.
+The saved answer to one question asked for a **task**, about the codebase or about the world outside it. It is never changed.
 _Avoid_: research, map, report
 
 **Stale note**:
-A **note** whose topic was explored again; the newer note replaces it. A change in the code does not make a note stale.
+A **note** whose question was asked again; the newer note replaces it. A change in the code or the passing of time does not make a note stale.
 _Avoid_: outdated, expired
