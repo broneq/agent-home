@@ -12,8 +12,10 @@ This file is for agents that develop the plugin. Claude Code does not load it fo
 
 1. **Look for an existing skill first.** A good external skill is used unchanged. To add something to it, write a wrapper: an own skill that calls it and states only the additions. To change or remove something in it, copy that one skill here, with its license notice and the source commit. Do not fork repositories.
 2. **Settle the invocation with the owner** for each skill while designing it: user only, or the model as well. A skill with `disable-model-invocation: true` cannot be preloaded into a subagent.
-3. **Evaluate it** with `claude plugin eval`, 3-5 small cases, preferably from real failures, against the plain model and against the external skill it competes with. Run evals by hand, when a skill is created or changed substantially. A skill with no effect over the plain model is dropped.
-4. **The owner decides whether it stays**, after using it on real tasks.
+3. **Write it with `/skill-creator:skill-creator`**: the draft, quick trial runs with the owner's feedback, and the tuning of the description when the model may invoke the skill. Where its advice differs from this file, such as its 500-line limit, this file wins.
+4. **Run `/bdk-skill-kit:skill-check`** after every iteration and fix each finding before the next one. Pre-commit runs the same check, so a finding left for later blocks the commit.
+5. **Evaluate it** with `claude plugin eval`, 3-5 small cases, preferably from real failures, against the plain model and against the external skill it competes with. Run evals by hand, when a skill is created or changed substantially. A skill with no effect over the plain model is dropped.
+6. **The owner decides whether it stays**, after using it on real tasks.
 
 ## Writing a skill
 

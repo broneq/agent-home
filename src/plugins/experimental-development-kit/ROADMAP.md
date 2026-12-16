@@ -20,6 +20,8 @@ Nothing below is decided. These are the questions to settle with the owner first
 | What happens when the code changes after a note was written? | A script compares the files from the header with their state at writing time and marks the note current or stale. A stale note is only a hint where to look.                                                      |
 | Which model?                                                 | Sonnet: every later agent repeats an error in a note.                                                                                                                                                             |
 
+The explorer brings the first agent file of this repo. `skill-check.config.mjs` has only a `skills` target, so add an `agents` target together with it; otherwise nothing checks the agent.
+
 Prior art: `bdk` 2.7.0 (`agents/explorer.md`: one small agent, saves nothing) and `bdk` 4.0.0 (`skills/explore`, `explore-project`, `explore-product`, `recon`: saved files with a header, but four skills tied to the stages of `bdk`).
 
 ## Later
