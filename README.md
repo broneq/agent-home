@@ -19,14 +19,14 @@ Tests (`*.test.mjs`, `*.test.deno.mjs`) and evals (`evals/`) live next to the sk
 
 ## Plugins and kits
 
-| Kit           | Lists                                                                                                                                               |
-| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `home`        | `kit-dev`, `kit-design`, `kit-content`: the global kit, installed on every machine                                                                  |
-| `kit-dev`     | `bdk`, `bdk-skill-kit`, `capitan`, `git-identity`, `mattpocock-skills`, `agent-skills`, `skill-creator`, `herdr`, `lavish`, `repos`, `experimental` |
-| `kit-design`  | `media`, `broniszewski-design`, `frontend-design`, `ui-ux-pro-max`                                                                                  |
-| `kit-content` | `linkedin-skills`, `last30days`                                                                                                                     |
+| Kit           | Lists                                                                                                                                                                               |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `home`        | `kit-dev`, `kit-design`, `kit-content`: the global kit, installed on every machine                                                                                                  |
+| `kit-dev`     | `bdk`, `bdk-skill-kit`, `capitan`, `git-identity`, `mattpocock-skills`, `agent-skills`, `skill-creator`, `herdr`, `lavish`, `repos`, `experimental`, `experimental-development-kit` |
+| `kit-design`  | `media`, `broniszewski-design`, `frontend-design`, `ui-ux-pro-max`                                                                                                                  |
+| `kit-content` | `linkedin-skills`, `last30days`                                                                                                                                                     |
 
-Own plugins: `repos` (`dispatch`, `add-repo`), `media` (`nanobanana`), `experimental`. Every other plugin is external, pinned in `marketplace.json` ([ADR 0002](docs/adr/0002-external-plugins-as-pinned-entries.md)).
+Own plugins: `repos` (`dispatch`, `add-repo`), `media` (`nanobanana`), `experimental`, `experimental-development-kit` (empty for now). Every other plugin is external, pinned in `marketplace.json` ([ADR 0002](docs/adr/0002-external-plugins-as-pinned-entries.md)).
 
 ## Machine
 

@@ -11,6 +11,11 @@
       "description": "Skills still being tried out before they move to a plugin of their own."
     },
     {
+      "name": "experimental-development-kit",
+      "source": "./src/plugins/experimental-development-kit",
+      "description": "Experimental development kit."
+    },
+    {
       "name": "repos",
       "source": "./src/plugins/repos",
       "description": "Work across the owner's repositories: the repo map and cross-repo tasks."

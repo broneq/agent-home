@@ -15,7 +15,8 @@
     "herdr",
     "lavish",
     "repos",
-    "experimental"
+    "experimental",
+    "experimental-development-kit"
   ],
   "homepage": "https://github.com/broneq/agent-home/tree/main/src/kits/kit-dev",
   "repository": "https://github.com/broneq/agent-home"
