@@ -9,13 +9,14 @@ Terms: [`CONTEXT.md`](CONTEXT.md). Decisions: [`docs/adr/`](docs/adr/README.md).
 ```
 .claude-plugin/marketplace.json   marketplace and lockfile of external plugins
 src/plugins/<plugin>/skills/      own plugins; the plugin is the skill prefix
+src/plugins/<plugin>/agents/      subagents of an own plugin
 src/kits/<kit>/                   kits: home (global) and kit-* (thematic)
 src/global/                       global instructions (CLAUDE.md) and repo map (REPOS.md)
 scripts/                          repo scripts; shared code in scripts/lib
 docs/                             PRD, ADRs, tasks in other repos
 ```
 
-Tests (`*.test.mjs`, `*.test.deno.mjs`) and evals (`evals/`) live next to the skill they cover.
+Tests (`*.test.mjs`, `*.test.deno.mjs`) and evals (`evals/`) live next to the skill they cover. Cases for `claude plugin eval` are in `src/plugins/<plugin>/evals/`.
 
 ## Plugins and kits
 
@@ -26,7 +27,7 @@ Tests (`*.test.mjs`, `*.test.deno.mjs`) and evals (`evals/`) live next to the sk
 | `kit-design`  | `media`, `broniszewski-design`, `frontend-design`, `ui-ux-pro-max`                                                                                                           |
 | `kit-content` | `linkedin-skills`, `last30days`                                                                                                                                              |
 
-Own plugins: `repos` (`dispatch`, `add-repo`), `media` (`nanobanana`), `experimental`, `experimental-development-kit` (successor to `bdk`, no own skills yet, depends on `bdk-craft`; [why](src/plugins/experimental-development-kit/docs/adr/0001-new-plugin-instead-of-evolving-bdk.md)). Every other plugin is external, pinned in `marketplace.json` ([ADR 0002](docs/adr/0002-external-plugins-as-pinned-entries.md)). `bdk` is off: pinned, but listed in no kit.
+Own plugins: `repos` (`dispatch`, `add-repo`), `media` (`nanobanana`), `experimental`, `experimental-development-kit` (`explore`; successor to `bdk`, depends on `bdk-craft`; [why](src/plugins/experimental-development-kit/docs/adr/0001-new-plugin-instead-of-evolving-bdk.md)). Every other plugin is external, pinned in `marketplace.json` ([ADR 0002](docs/adr/0002-external-plugins-as-pinned-entries.md)). `bdk` is off: pinned, but listed in no kit.
 
 ## Machine
 

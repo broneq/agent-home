@@ -5,24 +5,18 @@
 3. **An automatic cycle** that connects the stage skills that proved themselves.
 4. **Replacing `bdk`**, when the set covers the owner's daily work.
 
-## Next: explorer
+## Explorer: on trial
 
-**Goal:** knowledge about the codebase gathered during a task is saved, so another agent working on the same task does not explore the same thing again. An agent explores again only for what the saved results do not answer.
+The `explore` skill and the `explorer` agent are written and evaluated (`evals/`). The owner decides whether they stay, after using them on real tasks.
 
-Nothing below is decided. These are the questions to settle with the owner first, each with a starting recommendation.
+Left out on purpose; add one only when its absence hurts:
 
-| Question                                                     | Recommendation                                                                                                                                                                                                    |
-| ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| What does the skill do, and what the agent?                  | The skill checks the saved notes and starts the agent only for the missing part. The agent reads the code, writes the note and returns its path with a short summary. Facts with `file:line`, no recommendations. |
-| Who can invoke the skill?                                    | The model too, otherwise other agents do not learn about the notes. Risk to evaluate: the model keeps choosing the built-in `Explore` agent.                                                                      |
-| One growing file or many?                                    | One file per question, with a header: question, summary, commit, files read. Agents scan the headers, and parallel explorers do not overwrite each other.                                                         |
-| What is "the same task", and where do notes live?            | Task = branch, notes in `.edk/<branch>/explore/` in the project, ignored through `.git/info/exclude`. Weak point: work straight on `main` mixes the notes of different tasks.                                     |
-| What happens when the code changes after a note was written? | A script compares the files from the header with their state at writing time and marks the note current or stale. A stale note is only a hint where to look.                                                      |
-| Which model?                                                 | Sonnet: every later agent repeats an error in a note.                                                                                                                                                             |
+- **Detecting that the code changed after a note was written.** A note is stale only when its topic was explored again. Notes serve one task, mostly before its code changes.
+- **Splitting a request into topics.** One call is one topic and one agent, so the caller stays in control.
+- **A CLI or a script for the index.** Notes never change, so each agent appends its own row.
+- **Running the application**, for example to see a screen. The agent only reads code.
 
-The explorer brings the first agent file of this repo. `skill-check.config.mjs` has only a `skills` target, so add an `agents` target together with it; otherwise nothing checks the agent.
-
-Prior art: `bdk` 2.7.0 (`agents/explorer.md`: one small agent, saves nothing) and `bdk` 4.0.0 (`skills/explore`, `explore-project`, `explore-product`, `recon`: saved files with a header, but four skills tied to the stages of `bdk`).
+To watch: the model choosing the built-in `Explore` agent instead of the skill.
 
 ## Later
 
