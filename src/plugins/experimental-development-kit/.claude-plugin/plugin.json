@@ -1,9 +1,10 @@
 {
   "name": "experimental-development-kit",
-  "description": "Experimental development kit.",
+  "description": "Light successor to bdk, built skill by skill.",
   "author": {
     "name": "Przemysław Broniszewski"
   },
+  "dependencies": ["bdk-craft"],
   "homepage": "https://github.com/broneq/agent-home/tree/main/src/plugins/experimental-development-kit",
   "repository": "https://github.com/broneq/agent-home"
 }

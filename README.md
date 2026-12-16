@@ -2,7 +2,7 @@
 
 Source of truth for working with agents in Claude Code: own plugins, pinned external plugins, global instructions and the repo map. The repo is public; company entries of the repo map live outside it, in `~/.config/agent-home/`.
 
-Terms: [`CONTEXT.md`](CONTEXT.md). Decisions: [`docs/adr/`](docs/adr/). Scope and stages: [`docs/PRD.md`](docs/PRD.md).
+Terms: [`CONTEXT.md`](CONTEXT.md). Decisions: [`docs/adr/`](docs/adr/README.md). Scope and stages: [`docs/PRD.md`](docs/PRD.md).
 
 ## Layout
 
@@ -26,7 +26,7 @@ Tests (`*.test.mjs`, `*.test.deno.mjs`) and evals (`evals/`) live next to the sk
 | `kit-design`  | `media`, `broniszewski-design`, `frontend-design`, `ui-ux-pro-max`                                                                                                           |
 | `kit-content` | `linkedin-skills`, `last30days`                                                                                                                                              |
 
-Own plugins: `repos` (`dispatch`, `add-repo`), `media` (`nanobanana`), `experimental`, `experimental-development-kit` (empty for now). Every other plugin is external, pinned in `marketplace.json` ([ADR 0002](docs/adr/0002-external-plugins-as-pinned-entries.md)). `bdk` is off: pinned, but listed in no kit.
+Own plugins: `repos` (`dispatch`, `add-repo`), `media` (`nanobanana`), `experimental`, `experimental-development-kit` (successor to `bdk`, no own skills yet, depends on `bdk-craft`; [ADR 0008](docs/adr/0008-new-plugin-instead-of-evolving-bdk.md)). Every other plugin is external, pinned in `marketplace.json` ([ADR 0002](docs/adr/0002-external-plugins-as-pinned-entries.md)). `bdk` is off: pinned, but listed in no kit.
 
 ## Machine
 

@@ -1,6 +1,6 @@
 # agent-home
 
-Layout, tools and commands: `README.md`. Domain terms: `CONTEXT.md`.
+Layout, tools and commands: `README.md`. Domain terms: `CONTEXT.md`. Decisions: the ADR index, [`docs/adr/README.md`](docs/adr/README.md); read it before changing a rule, a limit or the structure of the repo.
 
 ## Language
 

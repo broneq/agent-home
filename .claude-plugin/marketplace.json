@@ -13,7 +13,7 @@
     {
       "name": "experimental-development-kit",
       "source": "./src/plugins/experimental-development-kit",
-      "description": "Experimental development kit."
+      "description": "Light successor to bdk, built skill by skill."
     },
     {
       "name": "repos",
@@ -35,6 +35,17 @@
         "sha": "3acba835409e8c0963c80d9dbe5566eb2b226d08"
       },
       "description": "Broneq Dev Kit: dev workflow skills, agents and hooks."
+    },
+    {
+      "name": "bdk-craft",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/broneq/bdk.git",
+        "path": "plugins/bdk-craft",
+        "ref": "release",
+        "sha": "3acba835409e8c0963c80d9dbe5566eb2b226d08"
+      },
+      "description": "Craft skills with measured effect: TDD, debugging, refactoring, testing strategy, Mermaid diagrams."
     },
     {
       "name": "bdk-skill-kit",
