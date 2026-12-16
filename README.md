@@ -26,7 +26,7 @@ Tests (`*.test.mjs`, `*.test.deno.mjs`) and evals (`evals/`) live next to the sk
 | `kit-design`  | `media`, `broniszewski-design`, `frontend-design`, `ui-ux-pro-max`                                                                                                           |
 | `kit-content` | `linkedin-skills`, `last30days`                                                                                                                                              |
 
-Own plugins: `repos` (`dispatch`, `add-repo`), `media` (`nanobanana`), `experimental`, `experimental-development-kit` (successor to `bdk`, no own skills yet, depends on `bdk-craft`; [ADR 0008](docs/adr/0008-new-plugin-instead-of-evolving-bdk.md)). Every other plugin is external, pinned in `marketplace.json` ([ADR 0002](docs/adr/0002-external-plugins-as-pinned-entries.md)). `bdk` is off: pinned, but listed in no kit.
+Own plugins: `repos` (`dispatch`, `add-repo`), `media` (`nanobanana`), `experimental`, `experimental-development-kit` (successor to `bdk`, no own skills yet, depends on `bdk-craft`; [why](src/plugins/experimental-development-kit/docs/adr/0001-new-plugin-instead-of-evolving-bdk.md)). Every other plugin is external, pinned in `marketplace.json` ([ADR 0002](docs/adr/0002-external-plugins-as-pinned-entries.md)). `bdk` is off: pinned, but listed in no kit.
 
 ## Machine
 

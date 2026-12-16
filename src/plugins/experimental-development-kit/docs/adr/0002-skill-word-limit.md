@@ -1,6 +1,6 @@
-# An own skill has at most 1000 words in `SKILL.md`
+# A skill of this plugin has at most 1000 words in `SKILL.md`
 
-Overgrown skills were one of the reasons for leaving `bdk` (ADR 0008), and a guideline without a check does not stop growth. `SKILL.md` of every own skill in this repo has at most 1000 words. `skill-check` owns the rule (ADR 0006). An exception is an entry in `skill-check.config.mjs` with a comment giving the reason.
+Overgrown skills were one of the reasons for leaving `bdk` ([ADR 0001](0001-new-plugin-instead-of-evolving-bdk.md)), and a guideline without a check does not stop growth. `SKILL.md` of every skill in this plugin has at most 1000 words. `skill-check` owns the rule ([agent-home ADR 0006](../../../../../docs/adr/0006-quality-tools-and-import-boundaries.md)). An exception is an entry in the `skill-check.config.mjs` of agent-home with a comment giving the reason.
 
 The number is a starting point and is meant to be changed when it gets in the way: edit the limit in the configuration and this ADR. It comes from sizes measured on 2026-12-16:
 
@@ -20,5 +20,5 @@ The number is a starting point and is meant to be changed when it gets in the wa
 
 ## Consequences
 
-- `skill-check` has no word rule yet. Until `bdk-skill-kit` releases `word-limit` and this repo enables it, the limit is checked by hand.
+- `skill-check` has no word rule yet. Until `bdk-skill-kit` releases `word-limit` and agent-home enables it for this plugin, the limit is checked by hand.
 - The rule counts `SKILL.md` only. Text moved to `references/` is outside the limit, so it can hide growth there.

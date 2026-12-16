@@ -6,7 +6,7 @@ This file is for agents that develop the plugin. Claude Code does not load it fo
 
 - Terms: [`GLOSSARY.md`](GLOSSARY.md). Read it before naming a skill, a file or a CLI module.
 - Order of work and the next step: [`ROADMAP.md`](ROADMAP.md). Read it before starting a new skill.
-- Decisions: [ADR index](../../../docs/adr/README.md). Read it before changing a rule below or a limit; each rule with an ADR can be changed by a new one.
+- Decisions: [ADR index](docs/adr/README.md). Read it before changing a rule below or a limit; each rule with an ADR can be changed by a new one. Decisions about the repository the plugin lives in: [agent-home ADR index](../../../docs/adr/README.md).
 
 ## Adding a skill
 
@@ -18,7 +18,7 @@ This file is for agents that develop the plugin. Claude Code does not load it fo
 ## Writing a skill
 
 - Every paragraph answers "what does the model do wrong without this?". No answer: delete the paragraph. `bdk` 2.7.0 carried instructions written for older models.
-- `SKILL.md` has at most 1000 words ([ADR 0009](../../../docs/adr/0009-skill-word-limit.md)).
+- `SKILL.md` has at most 1000 words ([ADR 0002](docs/adr/0002-skill-word-limit.md)).
 - A skill works on its own from a plain description in the prompt. A **stage skill** also reads the Markdown file the previous stage wrote, and writes one for the next.
 - The main session does the work. Use a subagent where it gives parallelism or a fresh view, such as a review.
 
@@ -35,5 +35,5 @@ Add a command only when a skill needs a deterministic result. The rules come fro
 
 - **Output contract:** result on stdout, errors on stderr, `--json` on every command. Exit codes: 0 success, 1 the answer is "no" (with a normal result), 2 wrong usage, 3 environment, 4 internal error. Never prompt; read stdin only for an explicit `-`. Origin: [bdk ADR-0010](https://github.com/broneq/bdk/blob/main/docs/adr/0010-cli-output-contract.md).
 - **Modules:** one module per term in `GLOSSARY.md`; a concept without a term gets no module. Pure logic is separate from files, git and processes.
-- **Enforcement:** module boundaries are rules in dependency-cruiser, style is Biome ([ADR 0006](../../../docs/adr/0006-quality-tools-and-import-boundaries.md)). Add the boundary rules together with the first module.
+- **Enforcement:** module boundaries are rules in dependency-cruiser, style is Biome ([agent-home ADR 0006](../../../docs/adr/0006-quality-tools-and-import-boundaries.md)). Add the boundary rules together with the first module.
 - **Technology:** `.mjs`, `node:` modules only, no build step.

@@ -1,0 +1,8 @@
+# Architecture decisions of experimental-development-kit
+
+One line per ADR. Read the ADR before changing what it covers. A decision can be changed: edit its ADR, or add a new one that replaces it. A new ADR gets a line here.
+
+| ADR                                                | Decision                                                                  |
+| -------------------------------------------------- | ------------------------------------------------------------------------- |
+| [0001](0001-new-plugin-instead-of-evolving-bdk.md) | A new plugin, built skill by skill, replaces `bdk` instead of evolving it |
+| [0002](0002-skill-word-limit.md)                   | A skill of this plugin has at most 1000 words in `SKILL.md`               |

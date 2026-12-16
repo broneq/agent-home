@@ -2,6 +2,8 @@
 
 One line per ADR. Read the ADR before changing what it covers. A decision can be changed: edit its ADR, or add a new one that replaces it. A new ADR gets a line here.
 
+These are decisions about the repository. A decision about one plugin lives in that plugin: [`experimental-development-kit`](../../src/plugins/experimental-development-kit/docs/adr/README.md).
+
 | ADR                                                                | Decision                                                                                             |
 | ------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
 | [0001](0001-repo-is-a-marketplace-added-from-a-local-directory.md) | The repo is a Claude Code marketplace added from a local directory                                   |
@@ -11,5 +13,3 @@ One line per ADR. Read the ADR before changing what it covers. A decision can be
 | [0005](0005-bump-and-sync-as-separate-commands.md)                 | Bump and sync are separate commands over one pure plan function                                      |
 | [0006](0006-quality-tools-and-import-boundaries.md)                | Biome lints the file, dependency-cruiser guards imports, and a skill is a closed folder              |
 | [0007](0007-dispatch-routing.md)                                   | `dispatch` routes a cross-repo task to Capitan, to a new session, or stops                           |
-| [0008](0008-new-plugin-instead-of-evolving-bdk.md)                 | A new plugin, built skill by skill, replaces `bdk` instead of evolving it                            |
-| [0009](0009-skill-word-limit.md)                                   | An own skill has at most 1000 words in `SKILL.md`                                                    |

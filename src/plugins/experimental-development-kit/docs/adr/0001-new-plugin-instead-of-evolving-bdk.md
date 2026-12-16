@@ -13,5 +13,5 @@ Nothing moves from `bdk` by default: a skill is added when its absence hurts in 
 ## Consequences
 
 - `bdk` stays pinned but is in no kit. Until the successor is complete, the development cycle relies on external plugins.
-- An own plugin loads in place from the repo (ADR 0001), so a skill edit takes effect in the next session, without a release.
+- An own plugin loads in place from the repo ([agent-home ADR 0001](../../../../../docs/adr/0001-repo-is-a-marketplace-added-from-a-local-directory.md)), so a skill edit takes effect in the next session, without a release.
 - `experimental-development-kit` is the first own plugin with content that has a dependency. `pnpm sync` already follows dependencies of any plugin with a source in this repo.
