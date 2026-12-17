@@ -23,3 +23,21 @@ _Avoid_: research, map, report
 **Stale note**:
 A **note** whose question was asked again; the newer note replaces it. A change in the code or the passing of time does not make a note stale.
 _Avoid_: outdated, expired
+
+### Code structure
+
+**Domain**:
+An area of the CLI with its own contract, such as notes or the hooks of Claude Code. It is made of **slices**.
+_Avoid_: module
+
+**Slice**:
+One concept of a **domain** with everything it needs, from the command to the files. Not a single operation.
+_Avoid_: feature, layer
+
+**Use case**:
+One operation of a **slice**, named in the language of the business, such as recording a note.
+_Avoid_: service, handler
+
+**Facade**:
+The contract of a **domain**: the only thing that the others may use, with its own types.
+_Avoid_: barrel, re-export

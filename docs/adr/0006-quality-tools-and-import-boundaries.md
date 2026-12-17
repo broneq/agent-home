@@ -1,6 +1,6 @@
 # Biome lints the file, dependency-cruiser guards imports, and a skill is a closed folder
 
-Every quality rule has one owner. **Biome** is the only formatter and linter and holds the rules that can be judged within a single file. **dependency-cruiser** holds every rule about imports between files. `skill-check` checks the shape and content of a skill, `claude plugin validate` the marketplace and manifests, shellcheck the `*.sh` files. Every enabled rule blocks the commit: in Biome all of them have the `error` level and `--error-on-warnings` is always on. The rule lists with their rationale live in the comments of `biome.jsonc` and `.dependency-cruiser.mjs`, not in this document.
+Every quality rule has one owner. **Biome** is the only formatter, and the linter of every file except the TypeScript of BDK (`src/plugins/experimental-development-kit/src/`). There **oxlint** is the linter, because it has the rules that need types, and `tsc` checks the types. **dependency-cruiser** holds every rule about imports between files. `skill-check` checks the shape and content of a skill, `claude plugin validate` the marketplace and manifests, shellcheck the `*.sh` files. Every enabled rule blocks the commit: in Biome all of them have the `error` level and `--error-on-warnings` is always on. The rule lists with their rationale live in the comments of `biome.jsonc`, `.oxlintrc.json` and `.dependency-cruiser.mjs`, not in this document.
 
 The import boundaries follow from how a plugin reaches a machine (ADR 0001) and a project (R2.5):
 
@@ -12,7 +12,8 @@ The import boundaries follow from how a plugin reaches a machine (ADR 0001) and 
 
 ## Considered Options
 
-- **oxlint as the linter, Biome only as the formatter** (the plan from the PRD) - two tools with overlapping rules over about 300 lines of `.mjs`; every rule would have to be assigned to one of them.
+- **oxlint as the linter of the whole repo, Biome only as the formatter** (the plan from the PRD) - rejected for the small `.mjs` scripts, which have no types to check. BDK got TypeScript on 2026-12-17 and oxlint with it; Biome does not lint those files, so no rule has two owners.
+- **ESLint with typescript-eslint for BDK** - the same rules, slower; its boundary plugin is not needed, because dependency-cruiser owns imports.
 - **`src/lib` with code shared between skills** - an import reaching outside the skill folder works only when loading from the repo; after copying the skill into a project (stage 2) it stops working. It would require bundling.
 - **Node with `npm install` in a `SessionStart` hook into `${CLAUDE_PLUGIN_DATA}`** (the pattern from the Claude Code documentation) - the variables do not exist in the environment of Bash commands, the script would have to locate `node_modules` itself, and the skill stops being a self-contained folder.
 - **Bun with auto-install** - verified on Bun 1.4.2: inside a repo with `node_modules` auto-install is disabled, and when forced (`--install=force`) it does not accept a version in the import.

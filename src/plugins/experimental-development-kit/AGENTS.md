@@ -1,5 +1,7 @@
 # experimental-development-kit
 
+The project is called **BDK**, and its command is `bdk`. `experimental-development-kit` is the name of the plugin until it replaces the old one. In these documents, "the `bdk` plugin" means the old one.
+
 A light and fast successor to the `bdk` plugin, built from scratch, skill by skill, for one user: the owner, in private and company repositories. When the set proves itself in real work, it replaces `bdk`. `bdk-craft` stays a separate plugin and is a dependency of this one; `bdk-skill-kit` and `git-identity` stay as they are.
 
 This file is for agents that develop the plugin. Claude Code does not load it for users of the plugin.
@@ -29,13 +31,14 @@ This file is for agents that develop the plugin. Claude Code does not load it fo
 - Content reaches the model when a skill is used, never in every session: no `SessionStart` injection. The plugin is in the global kit, so it would load in every repository.
 - A setting that changes how a skill works enters it through a `` !`command` `` block that prints only the needed value. A failing command aborts the skill, so the command prints a default or "not set" and exits 0 when the setting is missing. Grant the command in `allowed-tools`.
 - Facts about a project stay in that project's `AGENTS.md`.
-- Add a hook only when an instruction in a skill has failed in practice and a script can check the rule.
+- Add a hook that checks a rule only when an instruction in a skill has failed in practice and a script can check it. Add a hook that does work only when it saves the model a turn or a second copy of a text ([ADR 0003](docs/adr/0003-research-agents-without-bash.md)).
+- A hook is a command of the `hooks` domain and always exits with 0: 2 means "wrong usage" in the CLI, but "keep working" to Claude Code.
 
 ## CLI
 
 Add a command only when a skill needs a deterministic result. The rules come from `bdk` 4.0.0; its code does not.
 
 - **Output contract:** result on stdout, errors on stderr, `--json` on every command. Exit codes: 0 success, 1 the answer is "no" (with a normal result), 2 wrong usage, 3 environment, 4 internal error. Never prompt; read stdin only for an explicit `-`. Origin: [bdk ADR-0010](https://github.com/broneq/bdk/blob/main/docs/adr/0010-cli-output-contract.md).
-- **Modules:** one module per term in `GLOSSARY.md`; a concept without a term gets no module. Pure logic is separate from files, git and processes.
-- **Enforcement:** module boundaries are rules in dependency-cruiser, style is Biome ([agent-home ADR 0006](../../../docs/adr/0006-quality-tools-and-import-boundaries.md)). Add the boundary rules together with the first module.
-- **Technology:** `.mjs`, `node:` modules only, no build step.
+- **Structure:** `src/domains/<domain>/slices/<concept>/<layer>/`. A domain is used only through its `facade.ts`, which has its own types and no re-exports; a slice is a concept, not an operation; a use case has a business name. Read [ADR 0004](docs/adr/0004-cli-in-domains-with-facades.md) before adding a file. dependency-cruiser checks the imports: a new domain gets its direction rule with its first file.
+- **Calling it:** from a skill or a hook always as `"${CLAUDE_PLUGIN_ROOT}/bin/bdk"`. The old `bdk` plugin puts its own `bdk` on the `PATH`.
+- **Technology:** TypeScript that Node runs without a build step, `node:` modules only.

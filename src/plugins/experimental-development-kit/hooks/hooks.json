@@ -1,0 +1,20 @@
+{
+  "hooks": {
+    "SubagentStop": [
+      {
+        "matcher": "^experimental-development-kit:(explorer|web-researcher)$",
+        "hooks": [
+          { "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}/bin/bdk\" hooks save-note" }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "SubagentHandback",
+        "hooks": [
+          { "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}/bin/bdk\" hooks save-note" }
+        ]
+      }
+    ]
+  }
+}

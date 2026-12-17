@@ -13,7 +13,6 @@ Left out on purpose; add one only when its absence hurts:
 
 - **Detecting that the code changed after a note was written.** A note is stale only when its topic was explored again. Notes serve one task, mostly before its code changes.
 - **Splitting a request into topics.** One call is one topic and one agent, so the caller stays in control.
-- **A CLI or a script for the index.** Notes never change, so the main session only appends a row.
 - **Running the application**, for example to see a screen. The agent only reads code.
 
 To watch: the model choosing the built-in `Explore` agent instead of the skill.
@@ -31,6 +30,14 @@ Left out on purpose; add one only when its absence hurts:
 - **A hook on the agent's tools** ([ADR 0003](docs/adr/0003-research-agents-without-bash.md)).
 
 To watch: the model choosing `mattpocock-skills:research` instead of the skill.
+
+## The plan skill
+
+Settled on 2026-12-17, before the skill exists:
+
+- It starts every `explore` and `web-research` in one message and begins to write when all have reported. It starts a second round only for a question that the results opened.
+- It works from the full notes that the agents return and does not read the files again.
+- The plan holds the facts needed to carry it out and links to the notes for the rest.
 
 ## Later
 

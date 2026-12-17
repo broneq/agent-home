@@ -2,10 +2,16 @@ pre-commit:
   parallel: true
   commands:
     biome:
-      glob: "*.{js,mjs,json,jsonc,md,yml,yaml}"
+      glob: "*.{js,mjs,ts,json,jsonc,md,yml,yaml}"
       run: pnpm exec biome check --error-on-warnings --no-errors-on-unmatched {staged_files}
+    lint-ts:
+      glob: "{src/**/*.ts,.oxlintrc.json,package.json}"
+      run: pnpm lint:ts
+    typecheck:
+      glob: "src/**/{*.ts,tsconfig.json}"
+      run: pnpm typecheck
     deps:
-      glob: "{src/**/*.mjs,scripts/**/*.mjs,.dependency-cruiser.mjs,package.json}"
+      glob: "{src/**/*.{mjs,ts},scripts/**/*.mjs,.dependency-cruiser.mjs,package.json}"
       run: pnpm deps
     validate:
       glob: "{.claude-plugin/**,src/plugins/**,src/kits/**}"
@@ -14,7 +20,7 @@ pre-commit:
       glob: "{src/plugins/**,.claude-plugin/marketplace.json,skill-check.config.mjs,package.json}"
       run: pnpm skill-check
     tests:
-      glob: "{src,scripts}/**/*.mjs"
+      glob: "{src,scripts}/**/*.{mjs,ts}"
       run: pnpm test
     tests-deno:
       glob: "src/**/*.deno.mjs"

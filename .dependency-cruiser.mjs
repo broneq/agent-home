@@ -7,7 +7,19 @@
 const SKILL = "^src/plugins/([^/]+)/skills/([^/]+)/";
 const PLUGIN = "^src/plugins/([^/]+)/";
 // Node tests are *.test.mjs, Deno tests are *.test.deno.mjs (so `node --test` globs skip them).
-const TEST = "\\.test(\\.deno)?\\.mjs$";
+const TEST = "\\.test(\\.deno)?\\.(mjs|ts)$";
+// The CLI of BDK: domains with a facade, slices inside them, layers inside a slice (its ADR 0004).
+const BDK = "^src/plugins/experimental-development-kit/src/";
+const BDK_DOMAIN = `${BDK}domains/([^/]+)/`;
+const BDK_SLICE = `${BDK_DOMAIN}slices/([^/]+)/`;
+// Each layer and what it may import inside its own slice.
+const BDK_LAYERS = {
+  commands: ["use-cases", "render", "model"],
+  "use-cases": ["store", "model"],
+  render: ["model"],
+  store: ["model"],
+  model: ["model"],
+};
 // A skill script that needs a third-party library runs under Deno and declares it
 // inline (`npm:name@1.2.3`), so it needs no install step and survives being copied.
 const DENO_SCRIPT = "\\.deno\\.mjs$";
@@ -83,6 +95,83 @@ export default {
       to: {},
     },
     {
+      name: "bdk-domain-through-its-facade",
+      comment:
+        "Outside a domain only its facade.ts may be imported, also by main.ts, so its inside can " +
+        "change freely (ADR 0004 of experimental-development-kit).",
+      severity: "error",
+      from: { path: BDK, pathNot: [BDK_DOMAIN, TEST] },
+      to: { path: BDK_DOMAIN, pathNot: `${BDK_DOMAIN}facade\\.ts$` },
+    },
+    {
+      name: "bdk-domain-to-domain-through-facade",
+      comment: "The same rule between two domains.",
+      severity: "error",
+      from: { path: BDK_DOMAIN, pathNot: TEST },
+      to: { path: BDK_DOMAIN, pathNot: [`${BDK}domains/$1/`, `${BDK_DOMAIN}facade\\.ts$`] },
+    },
+    {
+      name: "bdk-facade-is-a-contract",
+      comment:
+        "A facade defines its own types and functions. A re-export would let the types of the " +
+        "inside out, and then a change inside reaches the other domains.",
+      severity: "error",
+      from: { path: `${BDK_DOMAIN}facade\\.ts$` },
+      to: { dependencyTypes: ["export"] },
+    },
+    {
+      name: "bdk-inside-not-to-own-facade",
+      comment: "A facade is for the others; the inside of a domain calls its own files.",
+      severity: "error",
+      from: { path: `${BDK_DOMAIN}slices/`, pathNot: TEST },
+      to: { path: `${BDK}domains/$1/facade\\.ts$` },
+    },
+    {
+      name: "bdk-note-knows-no-domain",
+      comment: "Domains depend one way, hooks -> note: a note does not know who records it.",
+      severity: "error",
+      from: { path: `${BDK}domains/note/` },
+      to: { path: BDK_DOMAIN, pathNot: `${BDK}domains/note/` },
+    },
+    {
+      name: "bdk-slice-knows-no-slice",
+      comment: "A slice is one concept with all its layers; slices of a domain stay independent.",
+      severity: "error",
+      from: { path: BDK_SLICE, pathNot: TEST },
+      to: { path: `${BDK}domains/$1/slices/`, pathNot: `${BDK}domains/$1/slices/$2/` },
+    },
+    {
+      name: "bdk-shared-knows-no-domain",
+      comment: "shared/ holds the operating system and the frame of the CLI, nothing of a domain.",
+      severity: "error",
+      from: { path: `${BDK}shared/` },
+      to: { path: BDK, pathNot: `${BDK}shared/` },
+    },
+    {
+      name: "bdk-os-only-in-shared",
+      comment: "Domains reach files and processes through shared/, so the rest is plain logic.",
+      severity: "error",
+      from: { path: BDK, pathNot: [`${BDK}shared/`, TEST] },
+      to: { path: "^(node:)?(fs|child_process|os|net|https?)(/|$)" },
+    },
+    ...Object.entries(BDK_LAYERS).map(([layer, allowed]) => ({
+      name: `bdk-layer-${layer}`,
+      comment: `Layers point one way: ${layer}/ imports ${allowed.join(", ")} of its own slice.`,
+      severity: "error",
+      from: { path: `${BDK_SLICE}${layer}/`, pathNot: TEST },
+      to: {
+        path: `${BDK}domains/$1/slices/$2/`,
+        pathNot: `${BDK}domains/$1/slices/$2/(${allowed.join("|")})/`,
+      },
+    })),
+    {
+      name: "bdk-model-is-pure",
+      comment: "The model holds types and rules, so tests need no fakes.",
+      severity: "error",
+      from: { path: `${BDK_SLICE}model/`, pathNot: TEST },
+      to: { pathNot: `${BDK_SLICE}model/` },
+    },
+    {
       name: "repo-scripts-not-to-plugins",
       comment:
         "Repo scripts (bump, sync) work on marketplace.json and the machine, not on " +
@@ -150,6 +239,9 @@ export default {
   ],
   options: {
     doNotFollow: { path: "node_modules" },
+    // Sees `import type` too. TypeScript stays below 7 because dependency-cruiser cannot load 7.0
+    // and then skips every .ts file without a word.
+    tsPreCompilationDeps: true,
     exclude: { path: "(^|/)tmp/" },
   },
 };

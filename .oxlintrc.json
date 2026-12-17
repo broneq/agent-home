@@ -1,0 +1,34 @@
+{
+  // oxlint lints the TypeScript of BDK, because it has the rules that need types; Biome formats it
+  // and owns every other file (ADR 0006). Imports between files belong to dependency-cruiser.
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc", "node"],
+  "options": { "typeAware": true },
+  "categories": { "correctness": "error", "suspicious": "error" },
+  "rules": {
+    "complexity": ["error", 10],
+    "eqeqeq": "error",
+    "no-param-reassign": "error",
+    // Does not see that a switch covers every case; tsc reports a missing return.
+    "typescript/consistent-return": "off",
+    "typescript/consistent-type-imports": ["error", { "fixStyle": "inline-type-imports" }],
+    "typescript/explicit-module-boundary-types": "error",
+    "typescript/no-explicit-any": "error",
+    "typescript/no-non-null-assertion": "error",
+    "typescript/no-unsafe-argument": "error",
+    "typescript/no-unsafe-assignment": "error",
+    "typescript/no-unsafe-call": "error",
+    "typescript/no-unsafe-member-access": "error",
+    "typescript/no-unsafe-return": "error",
+    "typescript/only-throw-error": "error",
+    "typescript/strict-boolean-expressions": "error",
+    "typescript/switch-exhaustiveness-check": "error"
+  },
+  "overrides": [
+    {
+      // `test()` of node:test returns a promise that the runner itself awaits.
+      "files": ["**/*.test.ts"],
+      "rules": { "typescript/no-floating-promises": "off" }
+    }
+  ]
+}

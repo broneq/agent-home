@@ -87,6 +87,11 @@
   },
   "overrides": [
     {
+      // The TypeScript of BDK is linted by oxlint, which has rules that need types (ADR 0006).
+      "includes": ["src/plugins/experimental-development-kit/**/*.ts"],
+      "linter": { "enabled": false }
+    },
+    {
       // Plugin scripts with a dependency run under Deno (ADR 0006): its global is real there.
       "includes": ["**/*.deno.mjs"],
       "javascript": { "globals": ["Deno"] }
