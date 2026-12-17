@@ -128,16 +128,20 @@ test("agents that finish at the same time keep all rows", async (t) => {
   for (const file of files) assert.ok(index.includes(`- [${file}](${file}) | code |`), file);
 });
 
-test("in auto mode the report comes from the handback, and the remark is ignored", (t) => {
-  const { root, read } = repository(t);
+test("in auto mode only the handback is saved, not the last message", (t) => {
+  const { root, notes, read } = repository(t);
   const auto = {
     permission_mode: "auto",
     agent_type: "experimental-development-kit:web-researcher",
   };
   const handback = { hook_event_name: "PostToolUse", tool_input: { message: note("a.md") } };
+  // An agent can end with the note as text and then hand it back in other words.
+  const otherWords = `${note("a.md")}\nMore.\n`;
+  assert.equal(hook(root, { ...auto, last_assistant_message: otherWords }).stdout, "");
   assert.equal(hook(root, { ...auto, ...handback }).stdout, "");
   assert.equal(hook(root, { ...auto, last_assistant_message: "Done." }).stdout, "");
   assert.match(read("index.md"), /^- \[a\.md\]\(a\.md\) \| web \|/m);
+  assert.deepEqual(readdirSync(notes).toSorted(), [".gitignore", "a.md", "index.md"]);
 });
 
 test("a hook that cannot save tells the user and still exits with 0", (t) => {

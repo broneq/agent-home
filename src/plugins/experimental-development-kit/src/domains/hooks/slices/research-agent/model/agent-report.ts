@@ -23,16 +23,15 @@ function textField(value: unknown, name: string): string {
 }
 
 /**
- * In auto mode the report goes through the `SubagentHandback` tool and the last message is only a
- * closing remark. A remark without a header is then not a broken note.
+ * In auto mode the report goes through the `SubagentHandback` tool. The last message is then a
+ * closing remark or a second wording of the same note, so it is never saved.
  */
 function reportText(event: unknown): string {
   if (textField(event, "hook_event_name") === "PostToolUse") {
     return textField(field(event, "tool_input"), "message");
   }
-  const text = textField(event, "last_assistant_message");
-  const isRemark = textField(event, "permission_mode") === "auto" && !/^---\s*$/m.test(text);
-  return isRemark ? "" : text;
+  const isAuto = textField(event, "permission_mode") === "auto";
+  return isAuto ? "" : textField(event, "last_assistant_message");
 }
 
 /** Null when the event is not about a research agent or carries no report. */

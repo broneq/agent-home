@@ -17,7 +17,7 @@ Both skills keep their notes in one directory per task, `.bdk/<task>/notes/`, wi
 ## Consequences
 
 - The whole note enters the conversation that started the agent, also when only a short answer was needed.
-- In auto mode the report goes through the `SubagentHandback` tool and the last message is only a remark, so the hook listens to `PostToolUse` of that tool as well as to `SubagentStop`.
+- In auto mode the report goes through the `SubagentHandback` tool, so the hook listens to `PostToolUse` of that tool as well as to `SubagentStop`. There it ignores the last message: an agent sometimes writes the note as text too, in other words, and it was saved twice. An agent that did not get the tool in auto mode would leave no note; that has not happened in the trials.
 - The task and the file name come from the agent, so the hook accepts only plain names, stays inside `.bdk/<task>/notes/` and never overwrites. It repairs a missing end of the header, which an agent left out in one of the first eval runs. A note that still has no safe place is not saved and the hook tells the user; the main session does not learn about it and may say that the note is saved; the agent is not asked to write it again, because the text is already in the conversation.
 - `web-researcher` quotes literally only from installed packages. `WebFetch` returns another model's reading of a page, so pages are paraphrased.
 - `explorer` does not see the git history.

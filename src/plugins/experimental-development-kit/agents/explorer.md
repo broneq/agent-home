@@ -64,4 +64,4 @@ summary: <the answer in one line>
 
 ## Finish
 
-Your last message is the note itself, from the first `---` to the last line, with nothing before or after it. A script saves it and the main session reads it, so do not summarize it and do not write files. With `Note: none`, write the same note with `task: none`.
+Your last message is the note itself, from the first `---` to the last line, with nothing before or after it. A script saves it and the main session reads it, so do not summarize it and do not write files. Write the note once: when you have the `SubagentHandback` tool, put the note only in its `message` and never as text before the call. With `Note: none`, write the same note with `task: none`.
