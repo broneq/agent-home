@@ -36,7 +36,7 @@ Start all three in one message. They must not know about each other, and you add
    Language: <language of this conversation>
    ```
 
-3. **The built-in review.** The `Skill` tool with the skill `code-review`, without a prefix, and the arguments `<base>...HEAD <intent>`. When there is uncommitted work, add `Uncommitted work belongs to the change.` When the tool refuses because the skill is turned off, go on with two reviews and say so in the answer.
+3. **The built-in review.** The `Skill` tool with the skill `code-review`, without a prefix, and the arguments `high <base>...HEAD <intent>`. Always give the level `high` first: without it the skill takes the last level the user typed, and `max` costs many times more. When there is uncommitted work, add `Uncommitted work belongs to the change.` When the tool refuses because the skill is turned off, go on with two reviews and say so in the answer.
 
 When the change has more than about 4,000 changed lines without lockfiles and generated files, divide it into parts by directory, code together with its tests, and start reviews 1 and 2 once per part. Add `Review only <paths>; read the rest as context.` to their prompts.
 

@@ -41,6 +41,7 @@ A second run on sandcastle #1873, judged blind next to the first one and three o
 ## Consequences
 
 - The context of one agent is no longer kept under 120k tokens: the agents peaked at 94k-230k. In these trials the size of the context did not decide the quality. A change above about 4,000 lines is still divided, which has not been tried.
+- The built-in review runs at the level `high`, given explicitly and never higher. Without a level it takes the last one the user typed; at `max` one review took about 37 minutes and cost many times more.
 - The built-in review is not ours and can change with any version of Claude Code. When `skillOverrides` turns it off, the skill goes on with two reviews and says so. That was tried only on a small case.
 - One run for each review is little evidence: half a point is not a difference.
 - No review could run the code of these pull requests.
