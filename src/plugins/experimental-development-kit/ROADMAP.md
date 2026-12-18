@@ -31,6 +31,19 @@ Left out on purpose; add one only when its absence hurts:
 
 To watch: the model choosing `mattpocock-skills:research` instead of the skill.
 
+## Code review: on trial
+
+The `code-review` skill and its agents `reviewer` and `review-judge` are written and compared with other reviews on three real pull requests ([ADR 0005](docs/adr/0005-three-reviews-and-a-judge.md)). The owner decides whether they stay, after using them on real tasks.
+
+Left out on purpose; add one only when its absence hurts:
+
+- **Fixing what was found, and a second round after the fix.** The result is a report.
+- **Comments on a GitHub pull request.** A separate skill, later.
+- **Lint, types and the test suite.** A separate skill that runs before the review.
+- **A checklist of rules.** The first version had one; it cost tokens and found little.
+
+To watch: changes above 4,000 lines, findings that the judge drops although they are right, and whether `reviewer` still adds something that the other two reviews miss.
+
 ## The plan skill
 
 Settled on 2026-12-17, before the skill exists:

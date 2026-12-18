@@ -24,6 +24,20 @@ _Avoid_: research, map, report
 A **note** whose question was asked again; the newer note replaces it. A change in the code or the passing of time does not make a note stale.
 _Avoid_: outdated, expired
 
+**Intent**:
+What a change is meant to do, stated by someone: in an issue, a file or the prompt, or inferred from the commits and the conversation. The code itself is never its source.
+_Avoid_: assumptions, requirements, spec
+
+### Review
+
+**Finding**:
+A problem that a change introduces or exposes, with the situation and the wrong result that prove it. It must be fixed, should be fixed or is minor.
+_Avoid_: issue, comment, remark
+
+**Judge**:
+The agent that wrote neither the change nor the reviews. It checks every **finding** in the code, settles open questions and decides what the author hears.
+_Avoid_: skeptic, verifier
+
 ### Code structure
 
 **Domain**:

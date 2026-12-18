@@ -6,6 +6,8 @@ The agent returns the whole note as its last message. A hook, `bdk hooks save-no
 
 Both skills keep their notes in one directory per task, `.bdk/<task>/notes/`, with one index, so a later stage skill reads everything known about the task in one place.
 
+The agents of `code-review` do have `Bash`; [ADR 0005](0005-three-reviews-and-a-judge.md) says why.
+
 ## Considered Options
 
 - **The agent writes the note and returns a summary; the main session appends the index row** - the first version. It costs a summary, a turn for the index and a turn to read the notes back, and the agent needs `Write`.
