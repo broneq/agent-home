@@ -173,8 +173,8 @@ importers:
         specifier: ^24.19.5
         version: 24.19.5
       bdk-skill-kit:
-        specifier: github:broneq/bdk#df5bfdd98cab1be340116701ac43a355a3f0ff89&path:/plugins/bdk-skill-kit
-        version: https://codeload.github.com/broneq/bdk/tar.gz/df5bfdd98cab1be340116701ac43a355a3f0ff89#path:/plugins/bdk-skill-kit
+        specifier: github:broneq/bdk#119e2a64b7754fae607d2ad14dd5c8bab1e2afd4&path:/plugins/bdk-skill-kit
+        version: https://codeload.github.com/broneq/bdk/tar.gz/119e2a64b7754fae607d2ad14dd5c8bab1e2afd4#path:/plugins/bdk-skill-kit
       dependency-cruiser:
         specifier: 18.9.0
         version: 18.9.0
@@ -442,8 +442,8 @@ packages:
     resolution: {integrity: sha512-zbB9rCJAT1rbjiVDb2hqKFHNYLxgtk8NURxZ3IZwD3F6NtxbXZQCnnSi1Lkx+IDohdPlFp222wVALIheZJQSEg==}
     engines: {node: '>=8'}
 
-  bdk-skill-kit@https://codeload.github.com/broneq/bdk/tar.gz/df5bfdd98cab1be340116701ac43a355a3f0ff89#path:/plugins/bdk-skill-kit:
-    resolution: {gitHosted: true, integrity: sha512-WTxXQqIFVFGLUir4t7haWkLntsaOw6VhoMOnF47RqBM5P4bXgPTWab2NpUZuv2ZZt6EZxKR2mp97mPLq6Ozfew==, path: /plugins/bdk-skill-kit, tarball: https://codeload.github.com/broneq/bdk/tar.gz/df5bfdd98cab1be340116701ac43a355a3f0ff89}
+  bdk-skill-kit@https://codeload.github.com/broneq/bdk/tar.gz/119e2a64b7754fae607d2ad14dd5c8bab1e2afd4#path:/plugins/bdk-skill-kit:
+    resolution: {gitHosted: true, integrity: sha512-YIX4R+uzYY7T02ayM1r/EA6sr+askqYjxMVaxqGwOY5CUuK0t39GMXYLKwm+f+OLZdIEBj/wrFEqup0iDbqmSQ==, path: /plugins/bdk-skill-kit, tarball: https://codeload.github.com/broneq/bdk/tar.gz/119e2a64b7754fae607d2ad14dd5c8bab1e2afd4}
     version: 0.0.0
     engines: {node: '>=22.18.0'}
     hasBin: true
@@ -822,7 +822,7 @@ snapshots:
     dependencies:
       color-convert: 2.0.1
 
-  bdk-skill-kit@https://codeload.github.com/broneq/bdk/tar.gz/df5bfdd98cab1be340116701ac43a355a3f0ff89#path:/plugins/bdk-skill-kit: {}
+  bdk-skill-kit@https://codeload.github.com/broneq/bdk/tar.gz/119e2a64b7754fae607d2ad14dd5c8bab1e2afd4#path:/plugins/bdk-skill-kit: {}
 
   chalk@4.1.2:
     dependencies:

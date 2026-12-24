@@ -32,7 +32,7 @@
         "url": "https://github.com/broneq/bdk.git",
         "path": "plugins/bdk",
         "ref": "release",
-        "sha": "3acba835409e8c0963c80d9dbe5566eb2b226d08"
+        "sha": "119e2a64b7754fae607d2ad14dd5c8bab1e2afd4"
       },
       "description": "Broneq Dev Kit: dev workflow skills, agents and hooks."
     },
@@ -43,7 +43,7 @@
         "url": "https://github.com/broneq/bdk.git",
         "path": "plugins/bdk-craft",
         "ref": "release",
-        "sha": "3acba835409e8c0963c80d9dbe5566eb2b226d08"
+        "sha": "119e2a64b7754fae607d2ad14dd5c8bab1e2afd4"
       },
       "description": "Craft skills with measured effect: TDD, debugging, refactoring, testing strategy, Mermaid diagrams."
     },
@@ -54,7 +54,7 @@
         "url": "https://github.com/broneq/bdk.git",
         "path": "plugins/bdk-skill-kit",
         "ref": "release",
-        "sha": "df5bfdd98cab1be340116701ac43a355a3f0ff89"
+        "sha": "119e2a64b7754fae607d2ad14dd5c8bab1e2afd4"
       },
       "description": "skill-check validator and skill authoring guidance."
     },

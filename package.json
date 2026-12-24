@@ -37,7 +37,7 @@
   "devDependencies": {
     "@biomejs/biome": "2.6.9",
     "@types/node": "^24.19.5",
-    "bdk-skill-kit": "github:broneq/bdk#df5bfdd98cab1be340116701ac43a355a3f0ff89&path:/plugins/bdk-skill-kit",
+    "bdk-skill-kit": "github:broneq/bdk#119e2a64b7754fae607d2ad14dd5c8bab1e2afd4&path:/plugins/bdk-skill-kit",
     "dependency-cruiser": "18.9.0",
     "lefthook": "2.2.4",
     "oxlint": "1.98.0",
