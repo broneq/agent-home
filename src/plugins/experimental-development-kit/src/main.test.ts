@@ -169,9 +169,34 @@ test("the hook leaves other agents and reports without a task alone", (t) => {
   assert.ok(!existsSync(join(root, ".bdk")));
 });
 
+test("a setting is printed as it is in the file, also from a subdirectory", (t) => {
+  const { root } = repository(t);
+  const get = (key: string, cwd = root) => bdk(cwd, ["settings", "get", key]);
+  const save = (text: string) => {
+    writeFileSync(join(root, ".bdk", "config.json"), text);
+  };
+  assert.equal(get("tracker").stdout, "not set\n");
+
+  mkdirSync(join(root, ".bdk"));
+  const tracker = { kind: "github", statuses: { reported: "needs-triage" } };
+  save(JSON.stringify({ tracker }));
+  assert.deepEqual(JSON.parse(get("tracker", join(root, "src")).stdout), tracker);
+  assert.equal(get("other").stdout, "not set\n");
+  assert.equal(get("toString").stdout, "not set\n");
+
+  // A command that fails would abort the skill, and the model could not say what is wrong.
+  for (const text of ["{", "[]", "null"]) {
+    save(text);
+    const { status, stdout } = get("tracker");
+    assert.equal(status, 0);
+    assert.match(stdout, /^invalid: \.bdk\/config\.json/);
+  }
+});
+
 test("wrong usage exits with 2 and prints to stderr only", (t) => {
   const { root } = repository(t);
-  for (const args of [[], ["note"], ["note", "list", "x"], ["note", "list", "--x"]]) {
+  const wrong = [[], ["note"], ["note", "list", "x"], ["note", "list", "--x"], ["settings", "get"]];
+  for (const args of wrong) {
     const { status, stdout, stderr } = bdk(root, args);
     assert.equal(status, 2);
     assert.equal(stdout, "");

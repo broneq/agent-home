@@ -38,6 +38,20 @@ _Avoid_: issue, comment, remark
 The agent that wrote neither the change nor the reviews. It checks every **finding** in the code, settles open questions and decides what the author hears.
 _Avoid_: skeptic, verifier
 
+### Tracker
+
+**Tracker**:
+The platform that holds the **issues** of a project, such as GitHub, Forgejo or Jira.
+_Avoid_: provider, vendor, backend
+
+**Issue**:
+One item in a **tracker**, whatever the platform calls it. A **task** may have an issue, but does not need one.
+_Avoid_: ticket, card, work item
+
+**Status**:
+Where an **issue** is in the work, from one list that is the same for every **tracker** and project. An issue has exactly one: `reported`, `needs-info`, `ready-for-agent`, `in-progress`, `in-review` or `done`. An abandoned issue is `done` too; the reason is kept by the platform. Open and closed are not statuses but the state that the platform itself keeps.
+_Avoid_: state, label, column
+
 ### Code structure
 
 **Domain**:

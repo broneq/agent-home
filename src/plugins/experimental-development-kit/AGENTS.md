@@ -29,6 +29,7 @@ This file is for agents that develop the plugin. Claude Code does not load it fo
 ## Settings and hooks
 
 - Content reaches the model when a skill is used, never in every session: no `SessionStart` injection. The plugin is in the global kit, so it would load in every repository.
+- Settings are in `.bdk/config.json` of the project, and only `bdk settings get <key>` reads that file, never a skill ([ADR 0006](docs/adr/0006-settings-read-only-through-the-cli.md)).
 - A setting that changes how a skill works enters it through a `` !`command` `` block that prints only the needed value. A failing command aborts the skill, so the command prints a default or "not set" and exits 0 when the setting is missing. Grant the command in `allowed-tools`.
 - Facts about a project stay in that project's `AGENTS.md`.
 - Add a hook that checks a rule only when an instruction in a skill has failed in practice and a script can check it. Add a hook that does work only when it saves the model a turn or a second copy of a text ([ADR 0003](docs/adr/0003-research-agents-without-bash.md)).

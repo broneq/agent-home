@@ -2,7 +2,7 @@
 
 The `bdk` command grows with the skills, and agents write most of it while seeing only the files they open. Its code in `src/` has three levels, so that each file has one obvious place:
 
-- **Domain** (`domains/<domain>/`) - an area with its own contract. Two exist: `note` keeps the notes of a task, and `hooks` answers the events of Claude Code and calls `note`. The dependency goes one way, so `note` does not know who records a note.
+- **Domain** (`domains/<domain>/`) - an area with its own contract. Three exist: `note` keeps the notes of a task, `hooks` answers the events of Claude Code and calls `note`, and `settings` reads the settings of the project. The dependency goes one way, so `note` does not know who records a note.
 - **Slice** (`slices/<slice>/`) - one concept of the domain with all its layers: `commands/`, `use-cases/`, `model/` (pure), `store/` and `render/`. A slice is never a single operation: a new operation is a use case in the slice of its concept. A directory appears with its first file.
 - **Use case** (`use-cases/`) - one operation, named in the language of the business: `record-note`, not `write-file`.
 

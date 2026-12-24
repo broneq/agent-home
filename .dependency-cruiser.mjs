@@ -134,6 +134,13 @@ export default {
       to: { path: BDK_DOMAIN, pathNot: `${BDK}domains/note/` },
     },
     {
+      name: "bdk-settings-knows-no-domain",
+      comment: "Settings are read by the others, so this domain depends on none of them.",
+      severity: "error",
+      from: { path: `${BDK}domains/settings/` },
+      to: { path: BDK_DOMAIN, pathNot: `${BDK}domains/settings/` },
+    },
+    {
       name: "bdk-slice-knows-no-slice",
       comment: "A slice is one concept with all its layers; slices of a domain stay independent.",
       severity: "error",
