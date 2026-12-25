@@ -17,10 +17,10 @@ The tracker of this project, from its settings:
 ```
 
 - **`not set`**: this project does not use the skill. Say so in one sentence, leave out everything below and go on with the request as if the skill did not exist.
-- **`invalid`**: say what is wrong and stop before any call to a tracker.
-- **Otherwise** read the file named after `kind` in `${CLAUDE_SKILL_DIR}/references/trackers/`: it names the tool and says how this tracker keeps what is described below. If there is no such file, the tracker is not supported: say so and stop before any call to a tracker, also when you know the platform.
+- **`invalid`**: say what is wrong and stop before any call to a tracker, also when you know the platform.
+- **Otherwise** read the file named after `kind` in `${CLAUDE_SKILL_DIR}/references/trackers/`: it names the tool and says how this tracker keeps what is described below.
 
-The setting is in `.bdk/config.yaml`. `kind` is the name of a file in `references/trackers/`, without `.md`, and `statuses` lists only the names that differ from ours:
+The setting is in `.bdk/config.yaml`. `statuses` lists only the names that differ from ours:
 
 ```yaml
 # yaml-language-server: $schema=https://raw.githubusercontent.com/broneq/agent-home/main/src/plugins/experimental-development-kit/config.schema.json

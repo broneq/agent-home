@@ -18,11 +18,8 @@ const statuses = z
 
 const tracker = z
   .strictObject({
-    // Not a list: the skill supports a tracker when it has a file for it.
-    kind: z
-      .string()
-      .min(1)
-      .describe("The issue tracker, such as `github`: a file in references/trackers of the skill"),
+    // Each has a file in references/trackers/ of the `tracker` skill; a test compares them.
+    kind: z.enum(["github", "forgejo"]).describe("The issue tracker"),
     statuses: statuses.optional(),
   })
   .describe("Where the issues of this project are; without it the `tracker` skill is off");

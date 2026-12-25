@@ -7,8 +7,11 @@
       "properties": {
         "kind": {
           "type": "string",
-          "minLength": 1,
-          "description": "The issue tracker, such as `github`: a file in references/trackers of the skill"
+          "enum": [
+            "github",
+            "forgejo"
+          ],
+          "description": "The issue tracker"
         },
         "statuses": {
           "type": "object",

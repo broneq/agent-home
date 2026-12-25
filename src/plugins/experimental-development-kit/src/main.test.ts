@@ -197,6 +197,7 @@ test("broken settings are reported with the place, and the command succeeds", (t
     ["tracker: {", /line 1/],
     ["- tracker", /expected object/],
     ["tracker:\n  statuses: {}", /tracker\.kind: /],
+    ["tracker:\n  kind: jira", /tracker\.kind: .*"github"\|"forgejo"/],
     ["tracker:\n  kind: github\n  statuses:\n    reportd: x", /tracker\.statuses: .*"reportd"/],
     ["traker:\n  kind: github", /"traker"/],
   ];
@@ -207,6 +208,17 @@ test("broken settings are reported with the place, and the command succeeds", (t
     assert.match(stdout, /^invalid: \.bdk\/config\.yaml: .+\n$/);
     assert.match(stdout, problem);
   }
+});
+
+test("the settings accept exactly the trackers that the skill has a file for", (t) => {
+  const { root } = repository(t);
+  const files = readdirSync(new URL("../skills/tracker/references/trackers/", import.meta.url));
+  mkdirSync(join(root, ".bdk"));
+  writeFileSync(join(root, ".bdk", "config.yaml"), "tracker:\n  kind: none-of-them");
+  // The message of a wrong kind lists the accepted ones.
+  const { stdout } = bdk(root, ["settings", "get", "tracker"]);
+  const accepted = new Set([...stdout.matchAll(/"([^"]+)"/g)].map(([, name]) => `${name}.md`));
+  assert.deepEqual(accepted, new Set(files));
 });
 
 test("wrong usage exits with 2 and prints to stderr only", (t) => {

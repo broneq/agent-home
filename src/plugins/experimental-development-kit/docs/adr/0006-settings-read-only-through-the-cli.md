@@ -4,7 +4,7 @@ The settings of a project are in one file, `.bdk/config.yaml`, committed to its 
 
 One schema, `settings-schema.ts` in the `settings` domain, lists every setting. The CLI checks the file against it and names the place of a mistake, such as a misspelled status. The same schema gives `config.schema.json`, with which an editor completes and checks the file.
 
-The CLI does not act on a value. The skill that asks explains it, and the model does the rest with the tool of that platform, such as `gh`. The schema therefore does not list the supported trackers: that is known from the files of the `tracker` skill, and a new tracker needs no code.
+The CLI does not act on a value. The skill that asks explains it, and the model does the rest with the tool of that platform, such as `gh`. The schema does list the supported trackers, so that an editor offers them and a mistake is named; a test compares the list with the files of the `tracker` skill.
 
 ## Considered Options
 
