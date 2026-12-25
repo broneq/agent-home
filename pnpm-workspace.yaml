@@ -1,3 +1,4 @@
 # lefthook postinstall only installs hooks; the prepare script does that.
 allowBuilds:
   lefthook: false
+  esbuild: false

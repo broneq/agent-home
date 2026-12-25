@@ -29,7 +29,7 @@ This file is for agents that develop the plugin. Claude Code does not load it fo
 ## Settings and hooks
 
 - Content reaches the model when a skill is used, never in every session: no `SessionStart` injection. The plugin is in the global kit, so it would load in every repository.
-- Settings are in `.bdk/config.json` of the project, and only `bdk settings get <key>` reads that file, never a skill ([ADR 0006](docs/adr/0006-settings-read-only-through-the-cli.md)).
+- Settings are in `.bdk/config.yaml` of the project, and only `bdk settings get <key>` reads that file, never a skill. A new setting starts in `settings-schema.ts` of the `settings` domain, then `pnpm vendor` ([ADR 0006](docs/adr/0006-settings-read-only-through-the-cli.md)).
 - A setting that changes how a skill works enters it through a `` !`command` `` block that prints only the needed value. A failing command aborts the skill, so the command prints a default or "not set" and exits 0 when the setting is missing. Grant the command in `allowed-tools`.
 - Facts about a project stay in that project's `AGENTS.md`.
 - Add a hook that checks a rule only when an instruction in a skill has failed in practice and a script can check it. Add a hook that does work only when it saves the model a turn or a second copy of a text ([ADR 0003](docs/adr/0003-research-agents-without-bash.md)).
@@ -42,4 +42,4 @@ Add a command only when a skill needs a deterministic result. The rules come fro
 - **Output contract:** result on stdout, errors on stderr, `--json` on every command. Exit codes: 0 success, 1 the answer is "no" (with a normal result), 2 wrong usage, 3 environment, 4 internal error. Never prompt; read stdin only for an explicit `-`. Origin: [bdk ADR-0010](https://github.com/broneq/bdk/blob/main/docs/adr/0010-cli-output-contract.md).
 - **Structure:** `src/domains/<domain>/slices/<concept>/<layer>/`. A domain is used only through its `facade.ts`, which has its own types and no re-exports; a slice is a concept, not an operation; a use case has a business name. Read [ADR 0004](docs/adr/0004-cli-in-domains-with-facades.md) before adding a file. dependency-cruiser checks the imports: a new domain gets its direction rule with its first file.
 - **Calling it:** from a skill or a hook always as `"${CLAUDE_PLUGIN_ROOT}/bin/bdk"`. The old `bdk` plugin puts its own `bdk` on the `PATH`.
-- **Technology:** TypeScript that Node runs without a build step, `node:` modules only.
+- **Technology:** TypeScript that Node runs without a build step. Libraries only from `vendor/`, which `pnpm vendor` generates from `package.json`; never edit it by hand ([ADR 0007](docs/adr/0007-libraries-vendored-own-code-unbuilt.md)).

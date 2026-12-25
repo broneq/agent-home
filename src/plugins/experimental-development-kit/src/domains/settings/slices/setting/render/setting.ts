@@ -5,7 +5,7 @@ export function renderSetting(setting: Setting): string {
     case "not-set":
       return "not set";
     case "invalid":
-      return "invalid: .bdk/config.json is not a JSON object";
+      return `invalid: .bdk/config.yaml: ${setting.problems.join("; ")}`;
     case "set":
       return JSON.stringify(setting.value);
   }

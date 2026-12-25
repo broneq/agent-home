@@ -31,6 +31,7 @@
     "skill-check": "skill-check",
     "validate": "claude plugin validate .",
     "bump": "node scripts/bump.mjs",
+    "vendor": "node scripts/vendor.mjs",
     "sync": "node scripts/sync.mjs",
     "verify": "pnpm check && pnpm lint:ts && pnpm typecheck && pnpm deps && pnpm test && pnpm test:deno && pnpm skill-check && pnpm validate"
   },
@@ -39,9 +40,12 @@
     "@types/node": "^24.19.5",
     "bdk-skill-kit": "github:broneq/bdk#119e2a64b7754fae607d2ad14dd5c8bab1e2afd4&path:/plugins/bdk-skill-kit",
     "dependency-cruiser": "18.9.0",
+    "esbuild": "0.28.2",
     "lefthook": "2.2.4",
     "oxlint": "1.98.0",
     "oxlint-tsgolint": "7.0.2009",
-    "typescript": "6.0.3"
+    "typescript": "6.0.3",
+    "yaml": "2.9.1",
+    "zod": "4.6.5"
   }
 }

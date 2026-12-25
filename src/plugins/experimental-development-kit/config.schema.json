@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "tracker": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The issue tracker, such as `github`: a file in references/trackers of the skill"
+        },
+        "statuses": {
+          "type": "object",
+          "properties": {
+            "reported": {
+              "description": "Name of this status in the tracker: new, nobody has looked at it yet",
+              "type": "string",
+              "minLength": 1
+            },
+            "needs-info": {
+              "description": "Name of this status in the tracker: waits for an answer from a person",
+              "type": "string",
+              "minLength": 1
+            },
+            "ready-for-agent": {
+              "description": "Name of this status in the tracker: described well enough for an agent to start",
+              "type": "string",
+              "minLength": 1
+            },
+            "in-progress": {
+              "description": "Name of this status in the tracker: somebody works on it",
+              "type": "string",
+              "minLength": 1
+            },
+            "in-review": {
+              "description": "Name of this status in the tracker: the work waits for a review",
+              "type": "string",
+              "minLength": 1
+            },
+            "done": {
+              "description": "Name of this status in the tracker: closed, finished or abandoned",
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false,
+          "description": "Only the statuses that have another name in this tracker"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "additionalProperties": false,
+      "description": "Where the issues of this project are; without it the `tracker` skill is off"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Settings of BDK for this project"
+}

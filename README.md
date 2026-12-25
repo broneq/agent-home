@@ -66,6 +66,7 @@ Every rule has one owner ([ADR 0006](docs/adr/0006-quality-tools-and-import-boun
 Scripts in plugins:
 
 - without dependencies: Node, `node:` modules only;
+- the CLI of BDK: Node, with its libraries committed in `vendor/`; `pnpm vendor` regenerates them after a version change in `package.json`, and `config.schema.json` after a change of the settings;
 - with a dependency: Deno, a `*.deno.mjs` file, `npm:package@exact-version` imports, the shebang `#!/usr/bin/env -S deno run --no-config` with minimal `--allow-*`.
 
 `pnpm install` installs the dependencies and the pre-commit hook (lefthook). Pre-commit runs all of the above on changed files; warnings block the commit just like errors. `pnpm verify` runs every check on the whole repo.

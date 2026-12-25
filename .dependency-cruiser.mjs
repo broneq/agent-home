@@ -10,6 +10,7 @@ const PLUGIN = "^src/plugins/([^/]+)/";
 const TEST = "\\.test(\\.deno)?\\.(mjs|ts)$";
 // The CLI of BDK: domains with a facade, slices inside them, layers inside a slice (its ADR 0004).
 const BDK = "^src/plugins/experimental-development-kit/src/";
+const BDK_VENDOR = "^src/plugins/experimental-development-kit/vendor/";
 const BDK_DOMAIN = `${BDK}domains/([^/]+)/`;
 const BDK_SLICE = `${BDK_DOMAIN}slices/([^/]+)/`;
 // Each layer and what it may import inside its own slice.
@@ -64,9 +65,10 @@ export default {
       comment:
         "Nobody runs an install inside a plugin: Claude Code loads it in place from " +
         "this repo. A Node script there can only use node: builtins. Need a library? " +
-        "Make it a *.deno.mjs script.",
+        "Make it a *.deno.mjs script, or in BDK add it to vendor/ with `pnpm vendor`.",
       severity: "error",
-      from: { path: "^src/", pathNot: DENO_SCRIPT },
+      // The types in vendor/ do point to node_modules: only the type checker reads them.
+      from: { path: "^src/", pathNot: [DENO_SCRIPT, "/vendor/[^/]+\\.d\\.mts$"] },
       to: { dependencyTypes: NPM_TYPES },
     },
     {
@@ -173,10 +175,12 @@ export default {
     })),
     {
       name: "bdk-model-is-pure",
-      comment: "The model holds types and rules, so tests need no fakes.",
+      comment:
+        "The model holds types and rules, so tests need no fakes. The libraries in vendor/ " +
+        "compute only, so it may use them.",
       severity: "error",
       from: { path: `${BDK_SLICE}model/`, pathNot: TEST },
-      to: { pathNot: `${BDK_SLICE}model/` },
+      to: { pathNot: [`${BDK_SLICE}model/`, BDK_VENDOR] },
     },
     {
       name: "repo-scripts-not-to-plugins",

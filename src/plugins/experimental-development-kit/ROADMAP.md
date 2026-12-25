@@ -49,14 +49,15 @@ To watch: changes above 4,000 lines, findings that the judge drops although they
 The `tracker` skill is written. Settled on 2026-12-24:
 
 - A skill named `tracker`, which the model may invoke. It is the only one that knows where a project keeps its issues and how: the platform, its tool (`gh`, `fj`) and the names of the statuses there.
+- Each tracker has its own file, `references/trackers/<kind>.md`, with only its tool and how it keeps our terms. `SKILL.md` names no platform, so a new tracker is a new file and nothing else. Two files may say the same; they share nothing.
 - Other skills decide what to save and when, and ask it in plain words, such as "save this plan". It decides how.
 - It says nothing that the model already knows, such as how to use `gh`, and nothing about networks or logging in.
-- `bdk` gives it the settings ([ADR 0006](docs/adr/0006-settings-read-only-through-the-cli.md)). Without them it does not work.
+- `bdk` gives it the settings ([ADR 0006](docs/adr/0006-settings-read-only-through-the-cli.md)). Without them the skill steps aside and the work goes on as if it did not exist. With broken settings or a `kind` that has no file it stops.
 - The first version covers the statuses, on GitHub and Forgejo. Plans come next.
 
 Not done yet: evals against the plain model, and a trial on Forgejo.
 
-To watch: a project whose own documents describe the tracker. There the model follows them too, and without the setting it says so but may still go on by them.
+To watch: a project whose own documents describe the tracker. There the model follows them too.
 
 ## The plan skill
 

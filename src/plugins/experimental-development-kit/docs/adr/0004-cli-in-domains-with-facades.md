@@ -26,6 +26,6 @@ The layers come from [bdk ADR-0009](https://github.com/broneq/bdk/blob/main/docs
 ## Consequences
 
 - A facade repeats some types of the inside on purpose.
-- No library at run time, so input is checked by hand instead of with `zod`.
+- Libraries come from `vendor/` ([ADR 0007](0007-libraries-vendored-own-code-unbuilt.md)).
 - Only syntax that Node can erase is allowed: no `enum`, no parameter properties.
 - TypeScript stays below 7: dependency-cruiser 18.9.0 cannot load 7.0 and then skips every `.ts` file without an error.

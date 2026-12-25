@@ -169,27 +169,43 @@ test("the hook leaves other agents and reports without a task alone", (t) => {
   assert.ok(!existsSync(join(root, ".bdk")));
 });
 
-test("a setting is printed as it is in the file, also from a subdirectory", (t) => {
+test("a setting is printed as JSON, also from a subdirectory", (t) => {
   const { root } = repository(t);
   const get = (key: string, cwd = root) => bdk(cwd, ["settings", "get", key]);
   const save = (text: string) => {
-    writeFileSync(join(root, ".bdk", "config.json"), text);
+    writeFileSync(join(root, ".bdk", "config.yaml"), text);
   };
   assert.equal(get("tracker").stdout, "not set\n");
 
   mkdirSync(join(root, ".bdk"));
-  const tracker = { kind: "github", statuses: { reported: "needs-triage" } };
-  save(JSON.stringify({ tracker }));
-  assert.deepEqual(JSON.parse(get("tracker", join(root, "src")).stdout), tracker);
-  assert.equal(get("other").stdout, "not set\n");
+  save("# Ours\ntracker:\n  kind: github\n  statuses:\n    reported: needs-triage\n");
+  assert.deepEqual(JSON.parse(get("tracker", join(root, "src")).stdout), {
+    kind: "github",
+    statuses: { reported: "needs-triage" },
+  });
   assert.equal(get("toString").stdout, "not set\n");
 
+  save("# Nothing yet\n");
+  assert.equal(get("tracker").stdout, "not set\n");
+});
+
+test("broken settings are reported with the place, and the command succeeds", (t) => {
+  const { root } = repository(t);
+  mkdirSync(join(root, ".bdk"));
   // A command that fails would abort the skill, and the model could not say what is wrong.
-  for (const text of ["{", "[]", "null"]) {
-    save(text);
-    const { status, stdout } = get("tracker");
+  const broken: readonly (readonly [string, RegExp])[] = [
+    ["tracker: {", /line 1/],
+    ["- tracker", /expected object/],
+    ["tracker:\n  statuses: {}", /tracker\.kind: /],
+    ["tracker:\n  kind: github\n  statuses:\n    reportd: x", /tracker\.statuses: .*"reportd"/],
+    ["traker:\n  kind: github", /"traker"/],
+  ];
+  for (const [text, problem] of broken) {
+    writeFileSync(join(root, ".bdk", "config.yaml"), text);
+    const { status, stdout } = bdk(root, ["settings", "get", "tracker"]);
     assert.equal(status, 0);
-    assert.match(stdout, /^invalid: \.bdk\/config\.json/);
+    assert.match(stdout, /^invalid: \.bdk\/config\.yaml: .+\n$/);
+    assert.match(stdout, problem);
   }
 });
 

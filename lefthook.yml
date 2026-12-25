@@ -20,7 +20,10 @@ pre-commit:
       glob: "{src/plugins/**,.claude-plugin/marketplace.json,skill-check.config.mjs,package.json}"
       run: pnpm skill-check
     tests:
-      glob: "{src,scripts}/**/*.{mjs,ts}"
+      glob:
+        - "{src,scripts}/**/*.{mjs,ts}"
+        - "src/plugins/*/config.schema.json"
+        - "{package.json,pnpm-lock.yaml}"
       run: pnpm test
     tests-deno:
       glob: "src/**/*.deno.mjs"

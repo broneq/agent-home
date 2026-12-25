@@ -5,7 +5,7 @@ Every quality rule has one owner. **Biome** is the only formatter, and the linte
 The import boundaries follow from how a plugin reaches a machine (ADR 0001) and a project (R2.5):
 
 - A skill imports only from its own folder, and a plugin only from its own directory. There is no code shared between skills.
-- A Node script in a plugin uses only `node:` modules. Claude Code loads a plugin with a relative source straight from the repo and installs nothing in it.
+- A Node script in a plugin uses only `node:` modules. Claude Code loads a plugin with a relative source straight from the repo and installs nothing in it. BDK also imports its own `vendor/`, where `pnpm vendor` puts the libraries ([its ADR 0007](../../src/plugins/experimental-development-kit/docs/adr/0007-libraries-vendored-own-code-unbuilt.md)).
 - A plugin script that needs a library is a Deno script: a `*.deno.mjs` file, `npm:package@exact-version` imports, a `deno run --no-config` shebang with minimal `--allow-*`. The dependency is recorded in the file itself, so it needs no installation and survives copying the skill. Tests of such scripts are `*.test.deno.mjs`.
 - Repo scripts (`scripts/`) do not import from `src/` and vice versa. They take dependencies from `package.json`.
 - Code shared by repo scripts lives in `scripts/lib`. Lib does not import its consumers, and a file in lib must have at least two consumers outside lib.

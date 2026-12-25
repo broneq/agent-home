@@ -42,7 +42,16 @@ export default {
     // Files beside a skill that are not for the model: evals, tests, test data.
     "unused-files": [
       "error",
-      { ignore: ["evals/**", "**/*.test.mjs", "**/*.test.deno.mjs", "**/testdata/**"] },
+      {
+        ignore: [
+          "evals/**",
+          "**/*.test.mjs",
+          "**/*.test.deno.mjs",
+          "**/testdata/**",
+          // `tracker` picks one of these by a setting and lists none, so a new one needs no edit.
+          "references/trackers/**",
+        ],
+      },
     ],
     // Default list minus bare "gemini": nanobanana drives the Gemini web app (a
     // product, not the model behind a skill). Gemini model IDs still match.
