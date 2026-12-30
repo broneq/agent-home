@@ -1,7 +1,11 @@
-// The settings on disk: <root>/.bdk/config.yaml.
+// The settings on disk: <home>/.bdk/config.yaml.
 import { join } from "node:path";
 import { readText } from "../../../../../shared/files/index.ts";
 
-export function readSettings(root: string): string | null {
-  return readText(join(root, ".bdk", "config.yaml"));
+export function settingsPath(home: string): string {
+  return join(home, ".bdk", "config.yaml");
+}
+
+export function readSettings(home: string): string | null {
+  return readText(settingsPath(home));
 }

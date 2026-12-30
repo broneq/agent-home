@@ -1,6 +1,6 @@
 # Settings live in `.bdk/config.yaml`, and only the CLI reads them
 
-The settings of a project are in one file, `.bdk/config.yaml`, committed to its repository. A skill never opens that file: it gets a value from `bdk settings get <key>` in a `` !`command` `` block. The place, the format and the answer to a missing setting are then known in one place, and a skill sees only the value it needs.
+The settings of a project are in one file, `.bdk/config.yaml`, committed to its repository and read from the main checkout ([ADR 0008](0008-one-bdk-directory-for-all-worktrees.md)). A skill never reads that file directly, except `setup`, which writes it: it gets a value from `bdk settings get <key>` in a `` !`command` `` block. The place, the format and the answer to a missing setting are then known in one place, and a skill sees only the value it needs.
 
 One schema, `settings-schema.ts` in the `settings` domain, lists every setting. The CLI checks the file against it and names the place of a mistake, such as a misspelled status. The same schema gives `config.schema.json`, with which an editor completes and checks the file.
 
@@ -20,4 +20,4 @@ The CLI does not act on a value. The skill that asks explains it, and the model 
 - A new setting is an entry in the schema and a run of `pnpm vendor`.
 - One mistake makes the whole file invalid, also for a skill that needs another setting. The same happens when the file has a setting newer than the plugin on that machine.
 - The file holds no secrets and no content of issues or plans.
-- A project that ignores the whole `.bdk/` directory needs an exception for this file. Without it the file is missing in new worktrees.
+- A project that ignores the whole `.bdk/` directory needs an exception for this file. Without it the file is missing in a new clone.

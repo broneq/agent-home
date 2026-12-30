@@ -6,6 +6,8 @@ export interface TaskNotes {
 
 export interface KnownNotes {
   readonly root: string;
+  /** The checkout that keeps the notes of all worktrees. */
+  readonly home: string;
   readonly branch: string | null;
   /** The last used first. */
   readonly tasks: readonly TaskNotes[];

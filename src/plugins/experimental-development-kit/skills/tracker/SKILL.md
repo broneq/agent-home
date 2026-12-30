@@ -20,7 +20,7 @@ The tracker of this project, from its settings:
 - **`invalid`**: say what is wrong and stop before any call to a tracker, also when you know the platform.
 - **Otherwise** read the file named after `kind` in `${CLAUDE_SKILL_DIR}/references/trackers/`: it names the tool and says how this tracker keeps what is described below.
 
-The setting is in `.bdk/config.yaml`. `statuses` lists only the names that differ from ours:
+The setting is in `.bdk/config.yaml`, which `/experimental-development-kit:setup` writes. `statuses` lists only the names that differ from ours:
 
 ```yaml
 # yaml-language-server: $schema=https://raw.githubusercontent.com/broneq/agent-home/main/src/plugins/experimental-development-kit/config.schema.json
@@ -31,5 +31,9 @@ tracker:
 ```
 
 An issue has one status: `reported`, `needs-info`, `ready-for-agent`, `in-progress`, `in-review` or `done`. In the tracker it is named as in `statuses`, or else like the status itself. A new status replaces the old one. Leave everything else on the issue alone, such as other labels.
+
+An open issue without a status is `reported`; include it whenever `reported` issues are listed. A closed issue is `done`, whatever status it still carries.
+
+When the tracker lacks the name of a status you need, change nothing: name what is missing and say that `/experimental-development-kit:setup` adds it.
 
 The caller decides what changes and when; you decide only how to do it in this tracker.
