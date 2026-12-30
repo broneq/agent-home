@@ -117,9 +117,9 @@
         "source": "github",
         "repo": "broneq/design-system",
         "ref": "main",
-        "sha": "2406b3091ad9a40df7a814e638e2b6bb519b6c69"
+        "sha": "230021205ef3245a024ff3695a0962bd174d1ed0"
       },
-      "description": "On-brand LinkedIn graphics from the Broniszewski. design system."
+      "description": "Broniszewski. design system: on-brand interfaces, LinkedIn graphics and slide decks."
     },
     {
       "name": "last30days",
