@@ -253,6 +253,8 @@ export default {
     // Sees `import type` too. TypeScript stays below 7 because dependency-cruiser cannot load 7.0
     // and then skips every .ts file without a word.
     tsPreCompilationDeps: true,
-    exclude: { path: "(^|/)tmp/" },
+    // The template of create-javascript-repository is content that the skill copies into another
+    // repository: its imports resolve there, and its own canaries check them.
+    exclude: { path: "(^|/)tmp/|/create-javascript-repository/references/template/" },
   },
 };

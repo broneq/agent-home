@@ -1,84 +1,89 @@
 ---
 
 name: create-javascript-repository
-description: Creates a JavaScript or TypeScript repository with pnpm, Biome, dependency-cruiser, lefthook and node --test, asking only the choices that depend on where it runs. Use when starting a new JS/TS repo or project from scratch.
+description: Creates a JavaScript or TypeScript repository through an interview, with domain boundaries, rules for agents and an ADR, or updates a repository it created. Use when starting a new JS/TS project, or to bring such a repo up to the current standard.
+disable-model-invocation: true
 ---
 
 # Create a JavaScript repository
 
-The repository is built from the **rules** below, not copied from a template: write each config file for this repository, with a comment giving the reason for every setting that differs from the tool's default.
+You are a wizard: projects differ, so the interview decides what the repository gets. The boundary tooling is **copied** from [the template](references/template/), because its patterns are tested. Every other file is **written** for this repository.
+
+If the repository already has an `architecture.mjs`, follow [update.md](references/update.md) instead of the steps below.
 
 ## Steps
 
-1. **Interview.** Ask the open choices (below) in one round, each with a recommended option. Done when every open choice has an answer.
-2. **Scaffold.** `git init` if there is no repository, then write `package.json`, `pnpm-workspace.yaml`, `.gitignore`, the tool configs, `AGENTS.md` and `CLAUDE.md` so that every rule holds. Add dev dependencies with `pnpm add -D -E <pkg>` so the latest version is pinned exactly.
-3. **Probe.** Write a throwaway file that breaks each rule you added on top of a preset (Biome rules, dependency-cruiser rules), run the checks, confirm each rule reports an error, then delete the file.
-4. **Verify.** Done when all of these hold:
-   - `pnpm install` installs the pre-commit hook (`.git/hooks/pre-commit` exists);
-   - `pnpm verify` passes;
+1. **Interview** with [wizard.md](references/wizard.md). Done when the user has approved the summary: the directory tree, `architecture.mjs` and the stack.
+2. **Scaffold.** `git init` if there is no repository, then:
+   - copy the files of the template, listed below, and write `architecture.mjs` from the interview;
+   - write the other files so that every rule below holds. Read [architecture.md](references/architecture.md) for the layout, and [stacks.md](references/stacks.md) when there is a frontend or a server;
+   - add dev dependencies with `pnpm add -D -E <pkg>@<full version>`: `-E` keeps the `^` or `~` of a range such as `@24`;
+   - create a domain folder only together with its first real file.
+3. **Rules for agents.** Copy the block from [agent-rules.md](references/agent-rules.md) into `AGENTS.md`. `CLAUDE.md` contains only `@AGENTS.md`.
+4. **ADR.** Record the decisions of the interview with [adr.md](references/adr.md).
+5. **Verify.** Done when all of these hold:
+   - `.git/hooks/pre-commit` exists. An install with nothing to do skips `prepare`, so run `pnpm run prepare` once;
+   - `pnpm verify` passes, and `pnpm exec vitest run tooling --reporter=verbose` lists the canaries;
    - `npm install` fails on the `devEngines` check;
+   - with a framework, its production build passes;
    - the CI config, if chosen, runs `pnpm install --frozen-lockfile` and `pnpm verify`.
-5. **Report** the open choices taken and offer the first commit.
+6. **Report** the choices taken, then offer the first commit.
 
-## Open choices
+## Template
 
-Ask these; they depend on the environment, not on taste.
+| File                                                                                                                                                                                                                                                                                                                                                                                                                                                 | Purpose                                   | In the project                         |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- | -------------------------------------- |
+| [architecture.mjs](references/template/architecture.mjs)                                                                                                                                                                                                                                                                                                                                                                                             | Units, domains, dependencies, data owners | Replace the example with the interview |
+| [eslint.config.mjs](references/template/eslint.config.mjs)                                                                                                                                                                                                                                                                                                                                                                                           | Joins the presets, boundaries and limits  | Add the blocks of the stack            |
+| [quality.mjs](references/template/tooling/quality.mjs)                                                                                                                                                                                                                                                                                                                                                                                               | Size and complexity limits, vague words   | Limits from the interview              |
+| [places.mjs](references/template/tooling/boundaries/places.mjs)                                                                                                                                                                                                                                                                                                                                                                                      | Layers and allowed paths                  | Unchanged                              |
+| [eslint.mjs](references/template/tooling/boundaries/eslint.mjs), [dependency-cruiser.mjs](references/template/tooling/boundaries/dependency-cruiser.mjs)                                                                                                                                                                                                                                                                                             | The rules made from `architecture.mjs`    | Unchanged                              |
+| [canaries.mjs](references/template/tooling/boundaries/canaries.mjs), [architecture.spec.mjs](references/template/tooling/boundaries/architecture.spec.mjs)                                                                                                                                                                                                                                                                                           | A planted violation for each rule         | Add a canary with each new rule        |
+| [plugin.mjs](references/template/tooling/rules/plugin.mjs) with [facade-contract](references/template/tooling/rules/facade-contract.mjs), [use-case-file](references/template/tooling/rules/use-case-file.mjs), [precise-name](references/template/tooling/rules/precise-name.mjs), [comment-needs-reason](references/template/tooling/rules/comment-needs-reason.mjs), [max-class-methods](references/template/tooling/rules/max-class-methods.mjs) | Local ESLint rules                        | Unchanged                              |
 
-- **Language**: JavaScript (ESM `.mjs`) or TypeScript.
-- **Kind**: application or CLI (`"private": true`), or a library published to a registry (`exports`, `files`, no `private`).
-- **Layout**: single package, or a pnpm workspace with `packages/*`.
-- **CI**: GitHub Actions, GitLab CI, or none.
+Write `.dependency-cruiser.mjs` in the root:
 
-Anything outside this list is fixed by the rules. When the user's request already answers a choice, take that answer without asking.
+```js
+import { ARCHITECTURE } from "./architecture.mjs";
+import { dependencyCruiserConfig } from "./tooling/boundaries/dependency-cruiser.mjs";
+
+export default dependencyCruiserConfig(ARCHITECTURE);
+```
+
+Dev dependencies of the template: `eslint`, `@eslint/js`, `globals`, `typescript`, `typescript-eslint`, `@typescript-eslint/utils`, `eslint-plugin-boundaries`, `eslint-import-resolver-typescript`, `eslint-plugin-sonarjs`, `dependency-cruiser`, `vitest`.
 
 ## Rules
 
 ### One owner per rule
 
-Every check has exactly one tool that owns it. Biome owns everything judged within one file; dependency-cruiser owns imports between files; the type checker owns types. A rule's reason lives as a comment next to it in the tool's config, so there is no separate standards document to drift.
+ESLint owns everything judged within one file and each single import. dependency-cruiser owns the whole import graph. The type checker owns types. Biome owns the format, with its linter off. The reason for a setting that differs from a default is a comment next to it.
 
 ### Package manager
 
-- pnpm only. `packageManager` pins the exact pnpm version (`pnpm --version`), and `devEngines.packageManager` with `"name": "pnpm"` and `"onFail": "error"` makes npm and yarn fail.
-- The same check blocks `npx` inside the repository: use `pnpm dlx` and `pnpm exec`.
-- `"type": "module"` and `engines.node` set to the Node version the repository needs.
-- Dev dependencies are pinned exactly (no `^` or `~`); the lockfile is committed.
-
-### Pre-commit
-
-- lefthook, installed as a dev dependency, never system-wide. `"prepare": "lefthook install"` installs the hook on `pnpm install`; its own postinstall is redundant, so `pnpm-workspace.yaml` sets `allowBuilds: { lefthook: false }`.
-- One `pre-commit` command per check, each with a `glob`, `parallel: true`. Biome runs on `{staged_files}` with `--no-errors-on-unmatched`; checks that need the whole graph (dependency-cruiser, type checker, tests) run in full.
-
-### Biome
-
-- The only formatter and linter, configured in `biome.jsonc` so rules carry comments.
-- `"preset": "recommended"` as the base (the current form; `"recommended": true` is the old one, `biome migrate` converts it).
-- Every diagnostic blocks: every invocation passes `--error-on-warnings`, and each enabled rule is set to `"error"` explicitly. Recommended rules whose default level is `info` are not covered by `--error-on-warnings`, so list them and raise them to `"error"` (`biome rage --linter` shows what is enabled).
-- `vcs.useIgnoreFile: true` and `files.ignoreUnknown: true`.
-- Groups that do not apply to the code are turned off with a comment (for example `a11y` without HTML or JSX).
-
-### dependency-cruiser
-
-- Configured in `.dependency-cruiser.mjs`, every rule with `severity: "error"` and a `comment` stating why.
-- Base rules in every repository: `no-circular`, `no-orphans`, `not-to-test` (nothing imports a test), `not-to-unresolvable`. With pnpm, the last one also catches a package missing from `package.json`, because pnpm links only declared packages.
-- Boundary rules (which directory may import which) are added when the structure they guard exists, never in advance.
-- Regular expressions stay simple: dependency-cruiser rejects ones it judges unsafe.
+- pnpm only. `packageManager` pins the exact version, and `devEngines.packageManager` with `"name": "pnpm"` and `"onFail": "error"` makes npm and yarn fail. The same check blocks `npx`: use `pnpm dlx` and `pnpm exec`.
+- `"type": "module"`, `engines.node` set to the current LTS major with `@types/node` of the same major, and a committed lockfile.
+- `pnpm-workspace.yaml` sets `allowBuilds` for each package with an install script: `lefthook: false` (the `prepare` script installs the hook), `unrs-resolver: true`.
+- A dependency used by two units goes to `catalog:`.
 
 ### TypeScript
 
-Only when chosen. `tsc --noEmit` is the type checker, with `strict`, `noUncheckedIndexedAccess`, `erasableSyntaxOnly` and `allowImportingTsExtensions`, so Node runs the `.ts` files directly without a build step for scripts and tests.
+- The default language. Pin the newest version inside the peer range of `typescript-eslint` (`pnpm view typescript-eslint peerDependencies`), which is behind the newest TypeScript.
+- `strict`, `noUncheckedIndexedAccess`, `erasableSyntaxOnly`, `allowImportingTsExtensions`, `noEmit`. Node runs the `.ts` files with no build step.
+- One `tsconfig.base.json` holds the flags. Each unit has a `tsconfig.json` that sets only what its runtime needs.
+- In a JavaScript repository, remove the typed block and its import from `eslint.config.mjs`, and the `typecheck` script. The TypeScript packages stay, because the canaries use them. `local/facade-contract` needs types, so there the facade rule is only an instruction for agents: say so in the ADR.
+
+### Biome
+
+`biome.jsonc` with `linter.enabled: false`, two spaces, `lineWidth: 100`, `vcs.useIgnoreFile: true` and `files.ignoreUnknown: true`. `.gitignore` therefore lists each build output.
 
 ### Tests
 
-- `node --test` with a quoted glob, so the shell passes it to Node unexpanded: `node --test "src/**/*.test.mjs"`.
-- Tests sit next to the file they cover; assertions come from `node:assert/strict`.
+Vitest everywhere. Tests sit next to the file they cover, as `*.test.*`; shared test code goes to a `testing/` folder.
+
+### Pre-commit
+
+lefthook as a dev dependency, installed by `"prepare": "lefthook install"`. One command per check, each with a `glob`, `parallel: true`. Biome (`--no-errors-on-unmatched`) and ESLint (`--max-warnings 0 --no-warn-ignored`) run on `{staged_files}`; dependency-cruiser, the type checker and the tests run in full.
 
 ### Scripts
 
-`package.json` exposes at least `check` (Biome), `fix` (Biome with `--write`), `deps` (dependency-cruiser), `test`, `typecheck` when TypeScript, and `verify`, which runs every check in sequence. `verify` is the one command CI and agents run.
-
-### Agent instructions
-
-- `AGENTS.md` holds what an agent cannot learn by looking: navigation pointers and unwritten conventions. Commands and layout live in `package.json` and `README.md`.
-- `CLAUDE.md` contains only `@AGENTS.md`.
-- A glossary and ADRs are created when the first term or decision appears, not as empty files.
+`check` (Biome), `fix` (Biome with `--write`), `lint` (ESLint with `--max-warnings 0`), `typecheck` (`tsc --noEmit` in each unit, `pnpm -r exec` in a workspace), `deps` (`depcruise .`), `test` (`vitest run`), and `verify`, which runs them all. CI and agents run `verify`.
