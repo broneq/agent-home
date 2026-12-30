@@ -65,7 +65,7 @@ To watch: a project whose own documents describe the tracker. There the model fo
 
 - Triage decides without a person and ends at `ready-for-agent` or `needs-info`. It never starts the work, closes an issue or splits one. A person moves an issue out of `needs-info`.
 - A one-way door and a change that needs an ADR always wait for a person. A decision of somebody with write access, written in the issue, settles the point.
-- It reads the issue and the code only, with `explore` for the facts. It does not run anything or reproduce bugs, because it has to be light and fast.
+- It reads the issue and the code only, with `explore` for the facts. Each issue is judged by its own `triager` agent; the main session records the verdicts ([ADR 0009](docs/adr/0009-triage-judges-each-issue-in-its-own-agent.md)). The default branch is refreshed first. It does not run anything or reproduce bugs, because it has to be light and fast.
 - A project either keeps its statuses in a GitHub project or in labels, never in both.
 - Only the user starts either skill.
 
@@ -73,7 +73,7 @@ Compared with the plain model on one repository with seven issues (`evals/triage
 
 Left out on purpose; add one only when its absence hurts:
 
-- **An agent of its own for each issue**, and **a second agent that attacks the verdict**.
+- **A second agent that attacks the verdict.**
 - **A status for work that only a person can do.** It is a question in `needs-info`.
 
 Not done yet: a trial with statuses in a GitHub project, and one on Forgejo.

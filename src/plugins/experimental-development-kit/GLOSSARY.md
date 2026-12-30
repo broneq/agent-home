@@ -58,6 +58,14 @@ _Avoid_: state, label, column
 Deciding, without a person, whether a `reported` **issue** can be given to an agent. It ends with the **status** `ready-for-agent` or `needs-info`; it never starts the work and never closes an issue.
 _Avoid_: grooming, refinement, review
 
+**Triager**:
+The agent that judges one **issue** for **triage** and returns a **verdict**. It never writes to the **tracker**.
+_Avoid_: issue agent, judge
+
+**Verdict**:
+What a **triager** returns: the **status** it chose, the reason and the comment to record.
+_Avoid_: result, decision record
+
 **Blocking question**:
 A question about an **issue** that only a person may answer, so the issue waits in `needs-info`.
 _Avoid_: open question, doubt
