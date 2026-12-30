@@ -63,8 +63,12 @@ The agent that judges one **issue** for **triage** and returns a **verdict**. It
 _Avoid_: issue agent, judge
 
 **Verdict**:
-What a **triager** returns: the **status** it chose, the reason and the comment to record.
+What a **triager** returns: the **status** it chose, or `blocked` with the issues it needs first, the reason and the comment to record.
 _Avoid_: result, decision record
+
+**Blocker**:
+An open **issue** that has to be `done` before another one can start. It is kept in the **tracker**'s own dependencies, as "blocked by".
+_Avoid_: prerequisite, parent
 
 **Blocking question**:
 A question about an **issue** that only a person may answer, so the issue waits in `needs-info`.

@@ -43,7 +43,14 @@ def names(issue):
     return [label["name"] for label in issue["labels"]]
 
 
+def summary(issue):
+    return {"id": 1000 + issue["number"], "number": issue["number"], "title": issue["title"],
+            "state": issue["state"].lower(), "body": issue["body"], "user": issue["author"],
+            "labels": issue["labels"]}
+
+
 command = args[:2]
+endpoint = next((a for a in args[1:] if a.lstrip("/").startswith("repos/")), "")
 LABELS = ["bug", "needs-info", "ready-for-agent", "in-progress", "in-review"]
 if command == ["issue", "list"] or command == ["search", "issues"]:
     state = (option("--state", "-s") or ["open"])[0].upper()
@@ -80,6 +87,20 @@ elif command[0] == "auth":
 elif command[0] == "api" and any(arg.endswith("/permission") for arg in args):
     login = next(arg for arg in args if arg.endswith("/permission")).split("/")[-2]
     answer({"permission": "write" if login == "olga" else "read", "user": {"login": login}})
+elif command[0] == "api" and "/dependencies/" in endpoint:
+    parts = endpoint.strip("/").split("/")
+    issue, kind = find(parts[4]), parts[6]
+    if kind == "blocking":
+        answer([summary(i) for i in issues if issue["number"] in i.get("blocked_by", [])])
+    if not ({"-X", "--method"} & set(args)) or "POST" not in args:
+        answer([summary(find(str(n))) for n in issue.get("blocked_by", [])])
+    value = next(a.split("=", 1)[1] for a in args if a.startswith("issue_id="))
+    blocker = next(i for i in issues if str(1000 + i["number"]) == value)
+    issue.setdefault("blocked_by", []).append(blocker["number"])
+    STORE.write_text(json.dumps(issues, indent=2, ensure_ascii=False))
+    answer(summary(blocker))
+elif command[0] == "api" and endpoint.strip("/").split("/")[-2:-1] == ["issues"]:
+    answer(summary(find(endpoint)))
 elif args == ["api", "user"] or args[:2] == ["api", "user"]:
     answer({"login": "olga"})
 else:

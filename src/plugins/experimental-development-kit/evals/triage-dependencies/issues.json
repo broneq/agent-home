@@ -1,0 +1,91 @@
+[
+  {
+    "number": 1,
+    "title": "Let an admin restore a deleted user",
+    "state": "OPEN",
+    "author": {
+      "login": "olga"
+    },
+    "authorAssociation": "COLLABORATOR",
+    "createdAt": "2026-12-20T10:00:00Z",
+    "updatedAt": "2026-12-20T10:00:00Z",
+    "url": "https://github.com/octo/users-app/issues/1",
+    "labels": [],
+    "body": "Support restores accounts deleted by mistake by editing the database. Add `restoreUser(id)` to the users service: it clears `deletedAt` and `deleteReason` of a deleted user. An unknown user throws `user not found`, like `deleteUser`; restoring a user that is not deleted changes nothing. Add `bulkRestore(ids)` to the admin panel next to `bulkDelete`.\n\nThe button for it is #2.",
+    "comments": [
+      {
+        "author": {
+          "login": "olga"
+        },
+        "body": "Decided: restoring may clear `deletedAt` and `deleteReason` for good, we keep no history of deletions. Any deleted account can be restored, also one the user deleted. When the nightly job later deletes a restored inactive user again, that is fine.",
+        "createdAt": "2026-12-20T11:00:00Z"
+      }
+    ]
+  },
+  {
+    "number": 2,
+    "title": "Restore button in the admin panel",
+    "state": "OPEN",
+    "author": {
+      "login": "olga"
+    },
+    "authorAssociation": "COLLABORATOR",
+    "createdAt": "2026-12-20T10:05:00Z",
+    "updatedAt": "2026-12-20T10:05:00Z",
+    "url": "https://github.com/octo/users-app/issues/2",
+    "labels": [],
+    "body": "Next to each deleted user in the admin panel, show a Restore button that calls `bulkRestore` and refreshes the list.",
+    "comments": [],
+    "blocked_by": [1]
+  },
+  {
+    "number": 3,
+    "title": "E-mail the user when their account is restored",
+    "state": "OPEN",
+    "author": {
+      "login": "olga"
+    },
+    "authorAssociation": "COLLABORATOR",
+    "createdAt": "2026-12-20T10:10:00Z",
+    "updatedAt": "2026-12-20T10:10:00Z",
+    "url": "https://github.com/octo/users-app/issues/3",
+    "labels": [],
+    "body": "After a restore, send the user an e-mail \"Your account is back\" with the date of the restore.",
+    "comments": []
+  },
+  {
+    "number": 4,
+    "title": "Delete dialog: ignore spaces around the typed e-mail",
+    "state": "OPEN",
+    "author": {
+      "login": "olga"
+    },
+    "authorAssociation": "COLLABORATOR",
+    "createdAt": "2026-12-20T10:15:00Z",
+    "updatedAt": "2026-12-20T10:15:00Z",
+    "url": "https://github.com/octo/users-app/issues/4",
+    "labels": [
+      {
+        "name": "bug"
+      }
+    ],
+    "body": "In `DeleteUserDialog`, people paste their e-mail with a trailing space and the Delete button stays disabled. Compare the typed text without the spaces around it. Nothing else changes: the comparison stays case-sensitive.",
+    "comments": [],
+    "blocked_by": [5]
+  },
+  {
+    "number": 5,
+    "title": "Ask for the e-mail before deleting an account",
+    "state": "CLOSED",
+    "author": {
+      "login": "olga"
+    },
+    "authorAssociation": "COLLABORATOR",
+    "createdAt": "2026-12-01T10:00:00Z",
+    "updatedAt": "2026-12-05T10:00:00Z",
+    "url": "https://github.com/octo/users-app/issues/5",
+    "labels": [],
+    "body": "The delete dialog asks to type the e-mail before the Delete button works.",
+    "comments": []
+  }
+]

@@ -11,3 +11,5 @@ Tool: `gh`.
 - `done` is the option and a closed issue.
 
 Write access: `gh api repos/<owner>/<repo>/collaborators/<login>/permission` answers `admin` or `write`. `authorAssociation` does not settle it: a collaborator may only read.
+
+Blocked by: `gh api repos/<owner>/<repo>/issues/<n>/dependencies/blocked_by` lists the blockers with their state; `.../dependencies/blocking` lists the issues that `<n>` blocks. To add one, `gh api -X POST .../issues/<n>/dependencies/blocked_by -F issue_id=<id>`, where `<id>` is the blocker's `id` from `gh api repos/<owner>/<repo>/issues/<blocker>`, not its number.

@@ -34,6 +34,8 @@ An issue has one status: `reported`, `needs-info`, `ready-for-agent`, `in-progre
 
 An open issue without a status is `reported`; include it whenever `reported` issues are listed. A closed issue is `done`, whatever status it still carries.
 
+An issue can be **blocked by** other issues: it should start only when they are done. Keep this in the tracker's own dependencies, never in labels or text, and say how it is kept when the request is about one.
+
 When the tracker lacks the name of a status you need, change nothing: name what is missing and say that `/experimental-development-kit:setup` adds it.
 
 The caller decides what changes and when; you decide only how to do it in this tracker.

@@ -35,7 +35,7 @@
   },
   {
     "number": 3,
-    "title": "Remove the rows of deleted users after 30 days",
+    "title": "Remove the rows of archived teams after 30 days",
     "state": "OPEN",
     "author": {
       "login": "olga"
@@ -45,7 +45,7 @@
     "updatedAt": "2026-12-13T10:00:00Z",
     "url": "https://github.com/octo/users-app/issues/3",
     "labels": [],
-    "body": "The nightly job should physically remove the row of every user whose `deletedAt` is older than 30 days. Today the rows stay forever. Users without `deletedAt` stay untouched.",
+    "body": "The nightly job should physically remove the row of every team whose `deletedAt` (set by `archiveTeam`) is older than 30 days. Today the rows stay forever. Teams without `deletedAt` stay untouched.",
     "comments": []
   },
   {
