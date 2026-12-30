@@ -11,3 +11,4 @@ One line per ADR. Read the ADR before changing what it covers. A decision can be
 | [0005](0005-three-reviews-and-a-judge.md)           | Code review runs three independent reviews, and a judge checks them       |
 | [0006](0006-settings-read-only-through-the-cli.md)  | Settings live in `.bdk/config.yaml`, and only the CLI reads them          |
 | [0007](0007-libraries-vendored-own-code-unbuilt.md) | Libraries are bundled and committed; our own code is not built            |
+| [0008](0008-one-bdk-directory-for-all-worktrees.md) | All worktrees use the `.bdk/` directory of the main checkout              |

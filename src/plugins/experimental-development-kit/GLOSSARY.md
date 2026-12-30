@@ -52,6 +52,28 @@ _Avoid_: ticket, card, work item
 Where an **issue** is in the work, from one list that is the same for every **tracker** and project. An issue has exactly one: `reported`, `needs-info`, `ready-for-agent`, `in-progress`, `in-review` or `done`. An abandoned issue is `done` too; the reason is kept by the platform. Open and closed are not statuses but the state that the platform itself keeps.
 _Avoid_: state, label, column
 
+### Triage
+
+**Triage**:
+Deciding, without a person, whether a `reported` **issue** can be given to an agent. It ends with the **status** `ready-for-agent` or `needs-info`; it never starts the work and never closes an issue.
+_Avoid_: grooming, refinement, review
+
+**Blocking question**:
+A question about an **issue** that only a person may answer, so the issue waits in `needs-info`.
+_Avoid_: open question, doubt
+
+**Assumption**:
+An answer that **triage** chose itself, because the question was not a **blocking question**. It is always written on the **issue**.
+_Avoid_: guess, default
+
+**Brief**:
+What **triage** leaves on an **issue** that is `ready-for-agent`: the expected behaviour, the acceptance criteria, the **assumptions** and what is out of scope.
+_Avoid_: spec, plan, summary
+
+**Door**:
+Whether a change can be walked back. **Two-way**: `git revert` and a new deployment restore everything. **One-way**: they do not, because data, users or other systems have already moved on. When in doubt, a change is one-way.
+_Avoid_: reversibility, risk
+
 ### Code structure
 
 **Domain**:

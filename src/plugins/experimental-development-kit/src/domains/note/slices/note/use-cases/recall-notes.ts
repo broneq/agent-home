@@ -5,5 +5,5 @@ import { readTasks } from "../store/notes.ts";
 /** What is already known about the tasks of the repository around `directory`. */
 export function recallNotes(directory: string): KnownNotes {
   const repository = findRepository(directory);
-  return { ...repository, tasks: readTasks(repository.root) };
+  return { ...repository, tasks: readTasks(repository.home) };
 }

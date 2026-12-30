@@ -16,11 +16,24 @@ const statuses = z
   })
   .describe("Only the statuses that have another name in this tracker");
 
+const project = z
+  .strictObject({
+    owner: z.string().min(1).describe("The user or organization that owns the project"),
+    number: z.int().positive().describe("The number in the address of the project"),
+  })
+  .describe("The project that keeps the statuses; without it they are labels");
+
 const tracker = z
   .strictObject({
     // Each has a file in references/trackers/ of the `tracker` skill; a test compares them.
     kind: z.enum(["github", "forgejo"]).describe("The issue tracker"),
+    project: project.optional(),
     statuses: statuses.optional(),
+  })
+  .refine((settings) => settings.project === undefined || settings.kind === "github", {
+    path: ["project"],
+    // Forgejo has projects, but no API for them.
+    message: "only github can keep statuses in a project",
   })
   .describe("Where the issues of this project are; without it the `tracker` skill is off");
 

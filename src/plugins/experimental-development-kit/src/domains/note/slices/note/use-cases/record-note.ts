@@ -13,7 +13,7 @@ export function recordNote(directory: string, report: string, kind: NoteKind): R
   const parsed = parseReport(report);
   if (parsed.status === "no-task") return parsed;
   if (parsed.status === "invalid") return { status: "rejected", reason: parsed.reason };
-  const path = writeNote(findRepository(directory).root, parsed.note, kind);
+  const path = writeNote(findRepository(directory).home, parsed.note, kind);
   return path === null
     ? { status: "rejected", reason: `.bdk/${parsed.note.task} leads out of the repository` }
     : { status: "recorded", path };

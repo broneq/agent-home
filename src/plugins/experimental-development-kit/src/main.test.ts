@@ -64,9 +64,13 @@ test("a saved report is in the list, also from a subdirectory", (t) => {
 
   const row = "- [a.md](a.md) | code | Who? | Two";
   const list = bdk(root, ["note", "list"]);
-  assert.equal(list.stdout, `root: ${root}\nbranch: feature/x\ntask t1:\n${row}\n`);
+  assert.equal(
+    list.stdout,
+    `root: ${root}\nnotes: ${root}/.bdk/<task>/notes/\nbranch: feature/x\ntask t1:\n${row}\n`,
+  );
   assert.deepEqual(JSON.parse(bdk(root, ["note", "list", "--json"]).stdout), {
     root,
+    home: root,
     branch: "feature/x",
     tasks: [{ task: "t1", rows: [row] }],
   });
@@ -83,21 +87,57 @@ test("the list names old tasks without their rows", (t) => {
   assert.match(stdout, /older tasks, read their index\.md: t1\n$/);
 });
 
-test("the list works without notes, in a worktree and outside a repository", (t) => {
+test("the list works outside a repository", (t) => {
   const { root } = repository(t);
-  const worktree = join(root, "tree");
-  const git = join(root, ".git", "worktrees", "tree");
-  mkdirSync(git, { recursive: true });
-  mkdirSync(worktree);
-  writeFileSync(join(git, "HEAD"), "ref: refs/heads/other\n");
-  writeFileSync(join(worktree, ".git"), `gitdir: ${git}\n`);
+  rmSync(join(root, ".git"), { recursive: true });
   assert.equal(
+    bdk(root, ["note", "list"]).stdout,
+    `root: ${root}\nnotes: ${root}/.bdk/<task>/notes/\nbranch: none\nno saved notes\n`,
+  );
+});
+
+function git(cwd: string, ...args: readonly string[]) {
+  const identity = ["-c", "user.name=t", "-c", "user.email=t@example.com"];
+  // In a hook git sets GIT_INDEX_FILE and others, which would lead to the repository being committed.
+  const env = Object.fromEntries(
+    Object.entries(process.env).filter(([name]) => !name.startsWith("GIT_")),
+  );
+  const options = { cwd, env, encoding: "utf8" } as const;
+  const { status, stderr } = spawnSync("git", [...identity, ...args], options);
+  assert.equal(status, 0, stderr);
+}
+
+test("a worktree uses the notes and the settings of the main checkout", (t) => {
+  const { root, read } = repository(t);
+  rmSync(join(root, ".git"), { recursive: true });
+  git(root, "init", "-q", "-b", "main");
+  git(root, "commit", "-q", "--allow-empty", "-m", "first");
+  const worktree = join(root, "tree");
+  git(root, "worktree", "add", "-q", "-b", "other", worktree);
+
+  hook(worktree, { last_assistant_message: note("a.md") });
+  assert.equal(read("a.md"), note("a.md"));
+  assert.ok(!existsSync(join(worktree, ".bdk")));
+  assert.match(
     bdk(worktree, ["note", "list"]).stdout,
-    `root: ${worktree}\nbranch: other\nno saved notes\n`,
+    new RegExp(`^root: ${worktree}\nnotes: ${root}/\\.bdk/.*\nbranch: other\ntask t1:\n`),
   );
 
-  rmSync(join(root, ".git"), { recursive: true });
-  assert.equal(bdk(root, ["note", "list"]).stdout, `root: ${root}\nbranch: none\nno saved notes\n`);
+  const settings = join(root, ".bdk", "config.yaml");
+  assert.equal(bdk(worktree, ["settings", "path"]).stdout, `${settings}\n`);
+  writeFileSync(settings, "tracker:\n  kind: github\n");
+  assert.equal(bdk(worktree, ["settings", "get", "tracker"]).stdout, '{"kind":"github"}\n');
+});
+
+test("a worktree of a bare repository keeps its own notes", (t) => {
+  const { root } = repository(t);
+  const [bare, worktree] = [join(root, "bare"), join(root, "tree")];
+  git(root, "init", "-q", "--bare", "-b", "main", bare);
+  git(bare, "worktree", "add", "-q", "--orphan", "-b", "other", worktree);
+  assert.equal(
+    bdk(worktree, ["note", "list"]).stdout,
+    `root: ${worktree}\nnotes: ${worktree}/.bdk/<task>/notes/\nbranch: other\nno saved notes\n`,
+  );
 });
 
 test("a taken name gets a number, the same report twice stays one note", (t) => {
@@ -199,6 +239,8 @@ test("broken settings are reported with the place, and the command succeeds", (t
     ["tracker:\n  statuses: {}", /tracker\.kind: /],
     ["tracker:\n  kind: jira", /tracker\.kind: .*"github"\|"forgejo"/],
     ["tracker:\n  kind: github\n  statuses:\n    reportd: x", /tracker\.statuses: .*"reportd"/],
+    ["tracker:\n  kind: github\n  project: {owner: me}", /tracker\.project\.number: /],
+    ["tracker:\n  kind: forgejo\n  project: {owner: me, number: 1}", /only github/],
     ["traker:\n  kind: github", /"traker"/],
   ];
   for (const [text, problem] of broken) {

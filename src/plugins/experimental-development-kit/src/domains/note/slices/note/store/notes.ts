@@ -1,4 +1,4 @@
-// Notes on disk: <root>/.bdk/<task>/notes/, one index for each task.
+// Notes on disk: <home>/.bdk/<task>/notes/, one index for each task.
 import { join } from "node:path";
 import {
   appendText,
@@ -12,15 +12,15 @@ import type { TaskNotes } from "../model/known-notes.ts";
 import { type Note, type NoteKind, numberedFile } from "../model/note.ts";
 import { currentRows, INDEX_HEADER, indexRow } from "../model/note-index.ts";
 
-const notesDirectory = (root: string, task: string) => join(root, ".bdk", task, "notes");
+const notesDirectory = (home: string, task: string) => join(home, ".bdk", task, "notes");
 
 /**
  * Writes the note under its name or the next free number and adds its row to the index. Returns the
  * path, or null when the directory of the task leads out of the repository.
  */
-export function writeNote(root: string, note: Note, kind: NoteKind): string | null {
-  const directory = notesDirectory(root, note.task);
-  if (!makeDirectoryInside(root, directory)) return null;
+export function writeNote(home: string, note: Note, kind: NoteKind): string | null {
+  const directory = notesDirectory(home, note.task);
+  if (!makeDirectoryInside(home, directory)) return null;
   const index = join(directory, "index.md");
   createFile(join(directory, ".gitignore"), "*\n");
   createFile(index, INDEX_HEADER);
@@ -39,10 +39,10 @@ export function writeNote(root: string, note: Note, kind: NoteKind): string | nu
 }
 
 /** The tasks that have notes, the last used first. */
-export function readTasks(root: string): readonly TaskNotes[] {
-  return listDirectory(join(root, ".bdk"))
+export function readTasks(home: string): readonly TaskNotes[] {
+  return listDirectory(join(home, ".bdk"))
     .map((task) => {
-      const index = join(notesDirectory(root, task), "index.md");
+      const index = join(notesDirectory(home, task), "index.md");
       return { task, usedAt: modifiedAt(index), text: readText(index) };
     })
     .flatMap(({ task, usedAt, text }) =>

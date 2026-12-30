@@ -13,6 +13,28 @@
           ],
           "description": "The issue tracker"
         },
+        "project": {
+          "type": "object",
+          "properties": {
+            "owner": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The user or organization that owns the project"
+            },
+            "number": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991,
+              "description": "The number in the address of the project"
+            }
+          },
+          "required": [
+            "owner",
+            "number"
+          ],
+          "additionalProperties": false,
+          "description": "The project that keeps the statuses; without it they are labels"
+        },
         "statuses": {
           "type": "object",
           "properties": {
