@@ -23,6 +23,7 @@ apps/api/src/
   shared/                      operating system, framework glue; knows no domain
   domains/<domain>/
     facade.ts                  the contract: own types, own functions
+    testing/                   builders and fakes for tests, see testing.md
     slices/<concept>/
       entry.ts                 named re-exports for the facade and the sibling slices
       commands/                CLI input
@@ -53,6 +54,7 @@ apps/web/src/
     hooks/                     state; the only bridge from components to data
     components/                get everything as props
     data/                      calls to the server, server actions included
+    testing/                   Page Objects and fakes for tests
 ```
 
 A domain has the same name as on the backend, and `dependsOn` gives its direction here too. Its layers are directly in its folder, with no `slices/` level. A screen that joins several domains is composed in `app/`, or is a domain of its own that depends on them.

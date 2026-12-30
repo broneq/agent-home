@@ -86,7 +86,7 @@ describe("ESLint canaries", () => {
             },
           },
         },
-        boundaryConfig(CANARY_ARCHITECTURE),
+        ...boundaryConfig(CANARY_ARCHITECTURE),
         ...qualityConfig(CANARY_ARCHITECTURE),
       ],
     });
@@ -120,7 +120,7 @@ describe("ESLint canaries", () => {
     const flat = new ESLint({
       cwd,
       overrideConfigFile: true,
-      overrideConfig: [boundaryConfig({ units, domains: {} })],
+      overrideConfig: boundaryConfig({ units, domains: {} }),
     });
     const [result] = await flat.lintText('import "./greeting.js";\n', {
       filePath: path.join(cwd, "src/main.js"),
@@ -129,7 +129,7 @@ describe("ESLint canaries", () => {
   });
 
   it("covers each rule", () => {
-    const blocks = [boundaryConfig(CANARY_ARCHITECTURE), ...qualityConfig(CANARY_ARCHITECTURE)];
+    const blocks = [...boundaryConfig(CANARY_ARCHITECTURE), ...qualityConfig(CANARY_ARCHITECTURE)];
     const rules = new Set(blocks.flatMap((block) => Object.keys(block.rules)));
     const covered = new Set(ESLINT_CANARIES.map(({ rule }) => rule));
     expect([...rules].filter((rule) => !covered.has(rule))).toEqual([]);
@@ -140,12 +140,15 @@ describe("dependency-cruiser canaries", () => {
   const { forbidden, options } = dependencyCruiserConfig(CANARY_ARCHITECTURE);
 
   async function violatedRules(files) {
-    const { output } = await cruise(["apps"], {
-      ...options,
-      ruleSet: { forbidden },
-      validate: true,
-      baseDir: writeTree(files),
-    });
+    const { output } = await cruise(
+      [...new Set(Object.keys(files).map((file) => file.split("/")[0]))],
+      {
+        ...options,
+        ruleSet: { forbidden },
+        validate: true,
+        baseDir: writeTree(files),
+      },
+    );
     return output.summary.violations.map(({ rule }) => rule.name);
   }
 
@@ -209,14 +212,21 @@ describe("architecture.mjs", () => {
     expect(misplaced).toEqual([]);
   });
 
-  it.each(Object.entries(units))("the real ESLint config checks %s", async (unit) => {
+  const PLANTED_FILES = [
+    { file: "shared/planted.ts", blocks: ["architecture/boundaries", "quality/source"] },
+    { file: "shared/planted.test.ts", blocks: ["architecture/test-boundaries", "testing/tests"] },
+  ];
+
+  it.each(
+    Object.keys(units).flatMap((unit) => PLANTED_FILES.map((planted) => ({ unit, ...planted }))),
+  )("the real ESLint config checks $unit, $file", async ({ unit, file, blocks }) => {
     const eslint = new ESLint({ cwd: ROOT });
-    const file = path.join(ROOT, sourceRoot(unit), "shared/planted.ts");
-    const config = await eslint.calculateConfigForFile(file);
-    const expected = [
-      boundaryConfig(ARCHITECTURE),
-      ...qualityConfig(ARCHITECTURE).filter(({ name }) => name === "quality/source"),
-    ].flatMap(({ rules }) => Object.keys(rules));
+    const config = await eslint.calculateConfigForFile(path.join(ROOT, sourceRoot(unit), file));
+    const expected = [...boundaryConfig(ARCHITECTURE), ...qualityConfig(ARCHITECTURE)]
+      .filter(({ name }) => blocks.includes(name))
+      .flatMap(({ rules }) => Object.entries(rules))
+      .filter(([, setting]) => setting !== "off")
+      .map(([rule]) => rule);
     expect(expected.filter((rule) => config.rules[rule]?.[0] !== 2)).toEqual([]);
     expect(config.linterOptions.noInlineConfig).toBe(true);
   });

@@ -1,7 +1,7 @@
 // Whole-graph rules, which ESLint cannot see from one import. One-edge rules are in eslint.mjs.
-import { sourceRoot, unitsWithLayout } from "./places.mjs";
+import { E2E_FOLDER, sourceRoot, unitsWithLayout } from "./places.mjs";
 
-const TEST = "\\.test\\.[cm]?[jt]sx?$|(^|/)testing/";
+const TEST = `\\.test\\.[cm]?[jt]sx?$|(^|/)testing/|^${E2E_FOLDER}/`;
 
 const escapePattern = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 

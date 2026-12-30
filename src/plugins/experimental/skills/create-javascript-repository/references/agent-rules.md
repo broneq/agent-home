@@ -1,11 +1,11 @@
 # Rules for agents
 
-Copy the block below into `AGENTS.md`, markers included. `v1` is the `standard` in `architecture.mjs`, and `architecture.spec.mjs` checks that they match. The rules of the project itself go outside the markers, because an update replaces the block.
+Copy the block below into `AGENTS.md`, markers included. `v2` is the `standard` in `architecture.mjs`, and `architecture.spec.mjs` checks that they match. The rules of the project itself go outside the markers, because an update replaces the block.
 
-Leave out the lines that do not apply. For `flat`: "Where new code goes", the data owner line and the use case line. Otherwise: the backend or frontend lines, when no unit has that layout.
+Leave out the lines that do not apply. For `flat`: "Where new code goes", the data owner line and the use case line. Otherwise: the backend or frontend lines, when no unit has that layout, and in "Tests" the lines about pages when there is no frontend.
 
 ```md
-<!-- architecture:start v1 -->
+<!-- architecture:start v2 -->
 ## Architecture
 
 `architecture.mjs` lists the units, the domains, their allowed dependencies and the owner of each kind of data. Read it before you add a file. `pnpm verify` enforces it.
@@ -23,6 +23,16 @@ Where new code goes:
 - Data has one owner domain. Another domain asks its facade.
 
 When a boundary check or a limit fails, move or split the code. Changing `architecture.mjs`, `tooling/` or a limit needs the approval of the user, and a new boundary rule needs a canary.
+
+## Tests
+
+- Test each behaviour once, at the lowest level that can see it fail. End-to-end tests are a few critical journeys.
+- Build test objects with a Test Data Builder: `anInvoice().withCustomer(customer).build()`. It has valid, constant defaults, and each method returns a new builder. Add a method when a test needs it. Missing information gets its own method, such as `withUnknownDueDate()`.
+- An Object Mother names a state in the language of the domain and returns a builder: `anOverdueInvoice()`. Add one when a second test needs that state. A value that an assertion depends on is visible in the test.
+- A page is tested through its Page Object. It renders the page, keeps every selector (role, label or text) and names what the user does: `pay()`. Assertions stay in the test. A small component needs none.
+- Each test starts with its own empty database and fills it through `store/`, with functions from `testing/`, never with SQL.
+- Fake only a port that this repository owns: a client of another service, a model, alerts, the clock, randomness. Pass the fake in.
+- Shared test code goes to `testing/` of the domain that owns the data. A test imports what the code next to it may import, plus `testing/` of its domain and of the domains it depends on.
 
 ## Names and comments
 

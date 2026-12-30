@@ -12,6 +12,7 @@ Notes for the stacks that need more than the template. For another framework, re
 - Dev dependencies: `eslint-plugin-react-hooks` in the root; `jsdom`, `@testing-library/react` and the React types in the unit.
 - Add to `eslint.config.mjs`, for the files of the unit: `extends: [reactHooks.configs.flat.recommended]`.
 - A component test starts with `// @vitest-environment jsdom`.
+- The API client reaches the components through a React context, so that a test passes a fake.
 - `tsconfig.json` of the unit: `"module": "esnext"`, `"moduleResolution": "bundler"`, `"jsx": "react-jsx"`, and the `dom` libraries.
 
 ## Next.js

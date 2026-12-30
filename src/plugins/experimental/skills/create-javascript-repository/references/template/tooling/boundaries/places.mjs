@@ -39,6 +39,9 @@ export const LAYERS_OPEN_TO_ENTRY = ["use-cases", "commands", "http", "jobs"];
 
 export const TEST_FILES = ["**/*.test.*", "**/testing/**"];
 
+/** Browser tests of the running system. They belong to no unit. */
+export const E2E_FOLDER = "e2e";
+
 export function sourceRoot(unit) {
   return unit === "." ? "src" : `${unit}/src`;
 }
@@ -64,7 +67,12 @@ export function allowedPlaces(layout, domains) {
   }
   if (layout === "frontend") {
     const layers = Object.keys(FRONTEND_LAYERS).join("|");
-    return [shared, root, router, new RegExp(`^domains/(${names})/(public\\.ts$|(${layers})/)`)];
+    return [
+      shared,
+      root,
+      router,
+      new RegExp(`^domains/(${names})/(public\\.ts$|(${layers}|testing)/)`),
+    ];
   }
   const layers = Object.keys(BACKEND_LAYERS).join("|");
   return [
@@ -72,6 +80,7 @@ export function allowedPlaces(layout, domains) {
     root,
     router,
     new RegExp(`^domains/(${names})/facade(\\.test)?\\.[jt]s$`),
+    new RegExp(`^domains/(${names})/testing/`),
     new RegExp(`^domains/(${names})/slices/[^/]+/(entry\\.[jt]s$|(${layers})/)`),
   ];
 }

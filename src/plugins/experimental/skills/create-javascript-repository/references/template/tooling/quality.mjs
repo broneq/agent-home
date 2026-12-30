@@ -2,6 +2,7 @@
 import sonarjs from "eslint-plugin-sonarjs";
 import { sourceRoot, TEST_FILES, unitsWithLayout } from "./boundaries/places.mjs";
 import { localRules } from "./rules/plugin.mjs";
+import { testingConfig } from "./testing.mjs";
 
 const VAGUE_WORDS = [
   "common",
@@ -70,5 +71,6 @@ export function qualityConfig(architecture) {
             rules: { "local/facade-contract": "error" },
           },
         ]),
+    ...testingConfig(units.map(sourceRoot)),
   ];
 }

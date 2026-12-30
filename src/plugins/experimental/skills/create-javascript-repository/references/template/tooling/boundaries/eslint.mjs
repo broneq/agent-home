@@ -12,12 +12,16 @@ const SAME_SLICE = { slice: "{{ from.element.captured.slice }}" };
 const FACADE = "facade.{ts,js}";
 const ENTRY = "entry.{ts,js}";
 const PUBLIC = "public.ts";
-const SOURCE = "**/*.{ts,tsx,js,jsx,mjs}";
+const EXTENSIONS = "{ts,tsx,js,jsx,mjs}";
+const SOURCE = `**/*.${EXTENSIONS}`;
+const TEST_SOURCES = [`**/*.test.${EXTENSIONS}`, `**/testing/${SOURCE}`];
 
 const DIRECTION_MESSAGE =
   "'{{from.element.type}}' may not import '{{to.element.type}}'. Move the code to the layer or domain that may, see architecture.mjs and AGENTS.md.";
 const DATA_MESSAGE =
   "Only store/ (backend), data/ (frontend) and shared/ import '{{to.module.source}}'. Call them instead.";
+const TEST_MESSAGE =
+  "A test keeps the borders of the code next to it, so '{{from.element.type}}' may not import '{{to.element.type}}'. Take what you need from testing/ of your domain or of a domain it depends on.";
 const EXTERNALS_MESSAGE =
   "'{{from.element.type}}' may not import '{{to.module.source}}'. Its allowed modules are in architecture.mjs.";
 
@@ -27,6 +31,7 @@ const rootOf = (unit) => `${nameOf(unit)}#root`;
 const sharedOf = (unit) => `${nameOf(unit)}#shared`;
 const domainOf = (unit, domain) => `${nameOf(unit)}#${domain}`;
 const sliceOf = (unit, domain) => `${nameOf(unit)}#${domain}/slice`;
+const testingOf = (unit, domain) => `${nameOf(unit)}#${domain}/testing`;
 const layerOf = (unit, domain, layer) => `${nameOf(unit)}#${domain}/${layer}`;
 
 const from = (...type) => ({ element: { type } });
@@ -45,6 +50,7 @@ function backendElements(unit, domains) {
       pattern: `${root}/domains/${domain}/slices/*`,
       capture: ["slice"],
     },
+    { type: testingOf(unit, domain), pattern: `${root}/domains/${domain}/testing` },
     { type: domainOf(unit, domain), pattern: `${root}/domains/${domain}` },
   ]);
 }
@@ -56,6 +62,7 @@ function frontendElements(unit, domains) {
       type: layerOf(unit, domain, layer),
       pattern: `${root}/domains/${domain}/${layer}`,
     })),
+    { type: testingOf(unit, domain), pattern: `${root}/domains/${domain}/testing` },
     { type: domainOf(unit, domain), pattern: `${root}/domains/${domain}` },
   ]);
 }
@@ -196,6 +203,35 @@ function unitPolicies(unit, definition, domains) {
   ];
 }
 
+const INNER_TYPES = {
+  backend: (unit, domain) => [
+    domainOf(unit, domain),
+    sliceOf(unit, domain),
+    ...Object.keys(BACKEND_LAYERS).map((layer) => layerOf(unit, domain, layer)),
+  ],
+  frontend: (unit, domain) => [
+    domainOf(unit, domain),
+    ...Object.keys(FRONTEND_LAYERS).map((layer) => layerOf(unit, domain, layer)),
+  ],
+};
+
+/** What a test may import on top of the rules for the code next to it. */
+function testPolicies(unit, { layout }, domains) {
+  if (layout === "flat") {
+    return [];
+  }
+  return Object.entries(domains).flatMap(([domain, { dependsOn }]) => {
+    const inner = INNER_TYPES[layout](unit, domain);
+    const testing = testingOf(unit, domain);
+    const reachable = [domain, ...dependsOn].map((name) => testingOf(unit, name));
+    return [
+      allowElement(from(rootOf(unit)), { type: testing }),
+      allowElement(from(...inner, testing), { type: reachable }),
+      allowElement(from(testing), { type: [...inner, sharedOf(unit)] }),
+    ];
+  });
+}
+
 const ALLOW_MODULES = {
   from: { element: { type: "**" } },
   allow: { to: { module: { origin: ["external", "core"] } } },
@@ -206,35 +242,56 @@ const ALLOW_SAME_ELEMENT = {
 };
 
 /** The last matching policy wins, so the bans on modules come after `ALLOW_MODULES`. */
+function dependenciesRule(message, policies) {
+  return [
+    "error",
+    {
+      default: "disallow",
+      message,
+      checkAllOrigins: true,
+      checkInternals: true,
+      policies: [ALLOW_MODULES, ALLOW_SAME_ELEMENT, ...policies],
+    },
+  ];
+}
+
 export function boundaryConfig({ units, domains }) {
   const entries = Object.entries(units);
-  return {
-    name: "architecture/boundaries",
-    files: Object.keys(units).map((unit) => `${sourceRoot(unit)}/${SOURCE}`),
-    ignores: TEST_FILES,
-    plugins: { boundaries },
-    settings: {
-      "boundaries/elements": entries.flatMap(([unit, { layout }]) =>
-        elementsOf(unit, layout, Object.keys(domains)),
-      ),
-      "import/resolver": { typescript: true },
-    },
-    rules: {
-      "boundaries/dependencies": [
-        "error",
-        {
-          default: "disallow",
-          message: DIRECTION_MESSAGE,
-          checkAllOrigins: true,
-          checkInternals: true,
-          policies: [
-            ALLOW_MODULES,
-            ALLOW_SAME_ELEMENT,
-            ...entries.flatMap(([unit, definition]) => unitPolicies(unit, definition, domains)),
-          ],
-        },
-      ],
-      "boundaries/no-unknown-dependencies": "error",
-    },
+  const roots = Object.keys(units).map(sourceRoot);
+  const policiesOf = ([unit, definition]) => unitPolicies(unit, definition, domains);
+  const settings = {
+    "boundaries/elements": entries.flatMap(([unit, { layout }]) =>
+      elementsOf(unit, layout, Object.keys(domains)),
+    ),
+    "import/resolver": { typescript: true },
   };
+  return [
+    {
+      name: "architecture/boundaries",
+      files: roots.map((root) => `${root}/${SOURCE}`),
+      ignores: TEST_FILES,
+      plugins: { boundaries },
+      settings,
+      rules: {
+        "boundaries/dependencies": dependenciesRule(DIRECTION_MESSAGE, entries.flatMap(policiesOf)),
+        "boundaries/no-unknown-dependencies": "error",
+      },
+    },
+    {
+      name: "architecture/test-boundaries",
+      files: roots.flatMap((root) => TEST_SOURCES.map((pattern) => `${root}/${pattern}`)),
+      plugins: { boundaries },
+      settings,
+      rules: {
+        "boundaries/dependencies": dependenciesRule(
+          TEST_MESSAGE,
+          // `externals` protects the runtimes that load a package. A test runs only in Node.
+          entries.flatMap(([unit, definition]) => [
+            ...policiesOf([unit, { ...definition, externals: undefined }]),
+            ...testPolicies(unit, definition, domains),
+          ]),
+        ),
+      },
+    },
+  ];
 }

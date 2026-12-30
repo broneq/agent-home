@@ -4,7 +4,7 @@
 /** @type {import("./tooling/boundaries/places.mjs").Architecture} */
 export const ARCHITECTURE = {
   // Version of the create-javascript-repository standard this repository follows.
-  standard: 1,
+  standard: 2,
   units: {
     "apps/api": {
       layout: "backend",

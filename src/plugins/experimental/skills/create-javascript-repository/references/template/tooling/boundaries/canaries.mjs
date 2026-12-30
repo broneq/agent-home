@@ -4,7 +4,7 @@
  */
 
 export const CANARY_ARCHITECTURE = {
-  standard: 1,
+  standard: 2,
   units: {
     "apps/api": {
       layout: "backend",
@@ -53,6 +53,9 @@ export declare function readInvoice(id: string): Promise<InvoiceRow>;
   [`${INVOICE}/model/invoice.ts`]: VALUE,
   [`${BILLING}/slices/refund/store/refunds.ts`]: VALUE,
   [`${BILLING}/slices/refund/use-cases/refund-invoice.ts`]: VALUE,
+  [`${BILLING}/testing/invoice-builder.ts`]: VALUE,
+  [`${PEOPLE}/testing/user-builder.ts`]: VALUE,
+  [`${PEOPLE}/slices/user/store/users.ts`]: VALUE,
   [`${PEOPLE}/facade.ts`]: VALUE,
   [`${PEOPLE}/slices/user/entry.ts`]: VALUE,
   [`${WEB}/shared/button.ts`]: VALUE,
@@ -190,6 +193,31 @@ const BOUNDARY_CANARIES = [
     "node:fs",
     "node:url",
   ),
+  importCanary(
+    "a test uses testing/ of another domain, not its inside",
+    `${INVOICE}/use-cases/pay-invoice.test.ts`,
+    "../../../../people/slices/user/store/users.ts",
+    "../../../../people/testing/user-builder.ts",
+  ),
+  importCanary(
+    "a test uses testing/ only of a domain that its domain depends on",
+    `${PEOPLE}/slices/user/use-cases/remove-user.test.ts`,
+    "../../../../billing/testing/invoice-builder.ts",
+    "../../../testing/user-builder.ts",
+  ),
+  importCanary(
+    "testing/ reaches the inside of its own domain only",
+    `${BILLING}/testing/saved-invoices.ts`,
+    "../../people/slices/user/store/users.ts",
+    "../slices/invoice/store/invoices.ts",
+  ),
+  {
+    title: "a test of a use case reaches no data module, testing/ does",
+    rule: DEPENDENCIES,
+    path: `${INVOICE}/use-cases/pay-invoice.test.ts`,
+    code: 'import "node:fs";\n',
+    allowed: { path: `${BILLING}/testing/saved-invoices.ts` },
+  },
   {
     title: "a file outside every unit is unknown",
     rule: "boundaries/no-unknown-dependencies",
@@ -338,6 +366,33 @@ const QUALITY_CANARIES = [
     allowed: { code: `export class A {\n${repeat(10, (index) => `m${index}() {}`)}\n}\n` },
   },
   {
+    title: "a class with many methods, unless it is a builder",
+    rule: "local/max-class-methods",
+    code: `export class A {\n${repeat(11, (index) => `m${index}() {}`)}\n}\n`,
+    allowed: { path: `${BILLING}/testing/invoice-builder.ts` },
+  },
+  ...["mock", "doMock", "stubGlobal"].map((method) => ({
+    title: `vi.${method}`,
+    rule: "no-restricted-properties",
+    path: `${API}/shared/planted.test.ts`,
+    code: `import { vi } from "vitest";\nvi.${method}("fetch");\n`,
+    allowed: { code: 'import { vi } from "vitest";\nvi.fn();\n' },
+  })),
+  ...["app", "domains/billing/pages"].map((folder) => ({
+    title: `a page test in ${folder}/ that finds elements`,
+    rule: "no-restricted-imports",
+    path: `${WEB}/${folder}/invoice-page.test.ts`,
+    code: 'import { screen } from "@testing-library/react";\nscreen.debug();\n',
+    allowed: { path: `${WEB}/domains/billing/testing/invoice-page-object.ts` },
+  })),
+  {
+    title: "a browser test that finds elements",
+    rule: "no-restricted-syntax",
+    path: "e2e/pay-invoice.e2e.ts",
+    code: 'declare const page: { getByRole(role: string): void };\npage.getByRole("button");\n',
+    allowed: { path: "e2e/pages/invoice-page.ts" },
+  },
+  {
     title: "a long function",
     rule: "max-lines-per-function",
     code: `export function f() {\n${repeat(51, () => "f();")}\n}\n`,
@@ -371,6 +426,17 @@ export const DEPENDENCY_CRUISER_CANARIES = [
     rule: "not-to-test",
     files: { "apps/api/src/a.ts": 'import "./b.test.ts";\n', "apps/api/src/b.test.ts": VALUE },
     allowedFiles: { "apps/api/src/a.test.ts": 'import "./b.ts";\n', "apps/api/src/b.ts": VALUE },
+  },
+  {
+    rule: "not-to-test",
+    files: {
+      "apps/api/src/a.ts": 'import "./testing/b.ts";\n',
+      "apps/api/src/testing/b.ts": VALUE,
+    },
+    allowedFiles: {
+      "e2e/a.e2e.ts": 'import "../apps/api/src/testing/b.ts";\n',
+      "apps/api/src/testing/b.ts": VALUE,
+    },
   },
   {
     rule: "not-to-unresolvable",
