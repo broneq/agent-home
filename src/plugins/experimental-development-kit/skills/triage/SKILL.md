@@ -1,9 +1,8 @@
 ---
 
 name: triage
-description: Decides, without asking, whether reported issues can go to an agent or need a person first, and records the decision in the tracker as a status and one comment. Use when new issues wait for a first look.
+description: Decides, without asking, whether reported issues can go to an agent or need a person first, and records the decision in the tracker as a status and one comment. Use when the user or another agent asks to triage issues, such as a Capitan session handed an issue; do not start it on your own just because issues are reported.
 argument-hint: "[issue, such as #42; empty for all reported ones]"
-disable-model-invocation: true
 allowed-tools: Read Grep Glob Skill Agent Bash("${CLAUDE_PLUGIN_ROOT}/bin/bdk" settings get tracker) Bash(git fetch *) Bash(git pull --ff-only *) Bash(git status *) Bash(git branch *) Bash(git symbolic-ref *)
 ---
 
