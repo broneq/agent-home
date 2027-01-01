@@ -4,7 +4,7 @@ Tool: `gh`.
 
 **With `project`**, a status is an option of the `Status` field in that project, and status labels mean nothing.
 
-- Each of the six statuses needs its option there.
+- Each status needs its option there.
 - An open issue of this repository that is not in the project is `reported`. Add it to the project when you set its status.
 - The project may also hold drafts, pull requests and issues of other repositories: skip them.
 - `gh project item-list` returns 30 items unless `--limit` says more.

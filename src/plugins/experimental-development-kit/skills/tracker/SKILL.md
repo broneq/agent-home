@@ -30,7 +30,7 @@ tracker:
     reported: needs-triage
 ```
 
-An issue has one status: `reported`, `needs-info`, `ready-for-agent`, `in-progress`, `in-review` or `done`. In the tracker it is named as in `statuses`, or else like the status itself. A new status replaces the old one. Leave everything else on the issue alone, such as other labels.
+An issue has one status: `reported`, `needs-info`, `ready-for-agent`, `ready-for-human`, `in-progress`, `in-review` or `done`. In the tracker it is named as in `statuses`, or else like the status itself. A new status replaces the old one. Leave everything else on the issue alone, such as other labels.
 
 An open issue without a status is `reported`; include it whenever `reported` issues are listed. A closed issue is `done`, whatever status it still carries.
 

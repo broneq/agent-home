@@ -53,6 +53,11 @@
               "type": "string",
               "minLength": 1
             },
+            "ready-for-human": {
+              "description": "Name of this status in the tracker: described well, but only a person can do it",
+              "type": "string",
+              "minLength": 1
+            },
             "in-progress": {
               "description": "Name of this status in the tracker: somebody works on it",
               "type": "string",

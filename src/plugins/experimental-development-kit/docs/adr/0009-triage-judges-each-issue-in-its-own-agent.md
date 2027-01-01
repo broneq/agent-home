@@ -19,6 +19,7 @@ An issue whose blocker is not done is not judged: it stays `reported` without a 
 - An agent runs also for a single issue: one path instead of two.
 - The `triager` starts `explore` agents itself, so agents are nested two levels deep.
 - The main session holds the issues and the verdicts, not the code.
+- The `triager` checks itself whether it has the access an issue needs, so it has `Bash` and the MCP servers of the session, and lacks only the tools that write files. That it changes nothing and connects only to targets named by the project is an instruction, not a limit of its tools. An issue whose check the session did not allow stays `reported`.
 - Duplicates within one batch are settled by the main session, which reads only the verdicts.
 
 ## Result
@@ -27,3 +28,5 @@ One run of each eval on 2026-12-30, every grader passed:
 
 - `evals/triage-batch`: 1.76 USD. The main session read no code; each `triager` started its own `explore`. In an earlier version #1 and #6 went to `needs-info` only because they change the same function, so the batch check now separates touching the same code from a contradiction.
 - `evals/triage-dependencies`: 1.05 USD. The issue blocked in the tracker was not judged, the one that needed another issue without saying so got its blocker added, and the one whose blocker was closed was judged.
+
+One run of `evals/triage-batch` on 2027-01-01, with `ready-for-human` and two issues that need a server: 3.07 USD, all statuses as expected. The `triager` tried both servers; the one that refused gave `ready-for-human`, the other `ready-for-agent`.

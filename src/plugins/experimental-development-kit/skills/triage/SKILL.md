@@ -1,7 +1,7 @@
 ---
 
 name: triage
-description: Decides, without asking, whether reported issues can go to an agent or need a person first, and records the decision in the tracker as a status and one comment. Use when the user or another agent asks to triage issues, such as a Capitan session handed an issue; do not start it on your own just because issues are reported.
+description: Decides, without asking, whether reported issues can go to an agent, need an answer first or are work for a person, and records the decision in the tracker as a status and one comment. Use when the user or another agent asks to triage issues, such as a Capitan session handed an issue; do not start it on your own just because issues are reported.
 argument-hint: "[issue, such as #42; empty for all reported ones]"
 allowed-tools: Read Grep Glob Skill Agent Bash("${CLAUDE_PLUGIN_ROOT}/bin/bdk" settings get tracker) Bash(git fetch *) Bash(git pull --ff-only *) Bash(git status *) Bash(git branch *) Bash(git symbolic-ref *)
 ---
@@ -24,7 +24,7 @@ Change nothing in the repository beyond step 2. Never close or split an issue, a
 
 ## 1. Collect
 
-Use the `experimental-development-kit:tracker` skill for everything in the tracker. Check first that it has `needs-info` and `ready-for-agent`.
+Use the `experimental-development-kit:tracker` skill for everything in the tracker. Check first that it has `needs-info`, `ready-for-agent` and `ready-for-human`.
 
 Take the given issue, or every `reported` one. When a given issue has another status, name it and stop: a person moves it back.
 
@@ -54,7 +54,7 @@ When an agent returns no result in its format, start it once more; when that fai
 
 ## 4. Check the batch
 
-When all verdicts are in, compare them. A `blocked` verdict gets its blockers added in the tracker; the issue stays `reported` without a comment. Two issues that the agents both sent to `ready-for-agent` go to `needs-info` only when they duplicate each other or cannot both be done as written: rewrite both comments to name the other issue and ask which one stays. Two that only touch the same code stay `ready-for-agent`: add a line to each comment that names the other. Change nothing else in a verdict, not even a wording.
+When all verdicts are in, compare them. A `blocked` verdict gets its blockers added in the tracker; the issue stays `reported` without a comment. So does an issue with the verdict `unchecked`, whose access check was not allowed to run: put its command in the report. Two issues that the agents both sent to `ready-for-agent` or `ready-for-human` go to `needs-info` only when they duplicate each other or cannot both be done as written: rewrite both comments to name the other issue and ask which one stays. Two that only touch the same code keep their status: add a line to each comment that names the other. Change nothing else in a verdict, not even a wording.
 
 ## 5. Record
 

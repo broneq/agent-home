@@ -10,6 +10,7 @@ const statuses = z
     reported: nameOf("new, nobody has looked at it yet"),
     "needs-info": nameOf("waits for an answer from a person"),
     "ready-for-agent": nameOf("described well enough for an agent to start"),
+    "ready-for-human": nameOf("described well, but only a person can do it"),
     "in-progress": nameOf("somebody works on it"),
     "in-review": nameOf("the work waits for a review"),
     done: nameOf("closed, finished or abandoned"),

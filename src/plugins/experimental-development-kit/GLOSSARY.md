@@ -49,13 +49,13 @@ One item in a **tracker**, whatever the platform calls it. A **task** may have a
 _Avoid_: ticket, card, work item
 
 **Status**:
-Where an **issue** is in the work, from one list that is the same for every **tracker** and project. An issue has exactly one: `reported`, `needs-info`, `ready-for-agent`, `in-progress`, `in-review` or `done`. An abandoned issue is `done` too; the reason is kept by the platform. Open and closed are not statuses but the state that the platform itself keeps.
+Where an **issue** is in the work, from one list that is the same for every **tracker** and project. An issue has exactly one: `reported`, `needs-info`, `ready-for-agent`, `ready-for-human`, `in-progress`, `in-review` or `done`. An abandoned issue is `done` too; the reason is kept by the platform. Open and closed are not statuses but the state that the platform itself keeps.
 _Avoid_: state, label, column
 
 ### Triage
 
 **Triage**:
-Deciding, without a person, whether a `reported` **issue** can be given to an agent. It ends with the **status** `ready-for-agent` or `needs-info`; it never starts the work and never closes an issue.
+Deciding, without a person, whether a `reported` **issue** can be given to an agent. It ends with the **status** `ready-for-agent`, `ready-for-human` when nothing is left to answer but only a person can do the work, or `needs-info`; it never starts the work and never closes an issue.
 _Avoid_: grooming, refinement, review
 
 **Triager**:
@@ -63,7 +63,7 @@ The agent that judges one **issue** for **triage** and returns a **verdict**. It
 _Avoid_: issue agent, judge
 
 **Verdict**:
-What a **triager** returns: the **status** it chose, or `blocked` with the issues it needs first, the reason and the comment to record.
+What a **triager** returns: the **status** it chose, or `blocked` with the issues it needs first, or `unchecked` when it was not allowed to check the access, the reason and the comment to record.
 _Avoid_: result, decision record
 
 **Blocker**:
@@ -79,7 +79,7 @@ An answer that **triage** chose itself, because the question was not a **blockin
 _Avoid_: guess, default
 
 **Brief**:
-What **triage** leaves on an **issue** that is `ready-for-agent`: the expected behaviour, the acceptance criteria, the **assumptions** and what is out of scope.
+What **triage** leaves on an **issue** that is `ready-for-agent` or `ready-for-human`: the expected behaviour, the acceptance criteria, the **assumptions** and what is out of scope.
 _Avoid_: spec, plan, summary
 
 **Door**:

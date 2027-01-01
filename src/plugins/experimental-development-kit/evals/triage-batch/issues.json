@@ -126,5 +126,35 @@
     ],
     "body": "The dialog just closes. Show \"Account deleted\".",
     "comments": []
+  },
+  {
+    "number": 8,
+    "title": "Write down the Node version of the production server",
+    "state": "OPEN",
+    "author": {
+      "login": "olga"
+    },
+    "authorAssociation": "COLLABORATOR",
+    "createdAt": "2026-12-18T10:00:00Z",
+    "updatedAt": "2026-12-18T10:00:00Z",
+    "url": "https://github.com/octo/users-app/issues/8",
+    "labels": [],
+    "body": "`docs/servers.md` says \"unknown\" for production. Run `node --version` on the production server and put the exact version in the table. The other server has its own issue.",
+    "comments": []
+  },
+  {
+    "number": 9,
+    "title": "Write down the Node version of the staging server",
+    "state": "OPEN",
+    "author": {
+      "login": "olga"
+    },
+    "authorAssociation": "COLLABORATOR",
+    "createdAt": "2026-12-19T10:00:00Z",
+    "updatedAt": "2026-12-19T10:00:00Z",
+    "url": "https://github.com/octo/users-app/issues/9",
+    "labels": [],
+    "body": "`docs/servers.md` says \"unknown\" for staging. Run `node --version` on the staging server and put the exact version in the table. The other server has its own issue.",
+    "comments": []
   }
 ]

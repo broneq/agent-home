@@ -22,7 +22,7 @@ Look first, then ask everything in one round with a recommended answer to each q
 - **Platform**: from `git remote -v`. `gh` serves GitHub, `fj` serves Forgejo. Another platform is not supported: say so and stop.
 - **Access**: read one issue list with the tool. When that fails, give the user the login command and stop.
 - **Existing names**: the labels of the repository. On GitHub also the projects of its owner, and the options of the `Status` field in those linked to the repository or holding its issues.
-- **Settings**: with a file in place this is a change of it. Keep what the user does not want to change.
+- **Settings**: with a file in place this is a change of it. Keep what the user does not want to change, and look for statuses that the tracker still lacks: a newer version of this plugin may have added one.
 
 Read `${CLAUDE_PLUGIN_ROOT}/skills/tracker/references/trackers/<kind>.md`: it says how the statuses are kept there.
 
@@ -30,13 +30,14 @@ Read `${CLAUDE_PLUGIN_ROOT}/skills/tracker/references/trackers/<kind>.md`: it sa
 
 **Where the statuses live** - only on GitHub: in a project or in labels. Recommend the project when the repository already has one. One place holds all of them.
 
-**The map** - a table with the six statuses, the existing name each one gets, and what has to be created:
+**The map** - a table with all statuses, the existing name each one gets, and what has to be created:
 
 | Status            | Meaning                                     |
 | ----------------- | ------------------------------------------- |
 | `reported`        | new, nobody has looked at it yet            |
 | `needs-info`      | waits for an answer from a person           |
 | `ready-for-agent` | described well enough for an agent to start |
+| `ready-for-human` | described well, but only a person can do it |
 | `in-progress`     | somebody works on it                        |
 | `in-review`       | the work waits for a review                 |
 | `done`            | closed, finished or abandoned               |

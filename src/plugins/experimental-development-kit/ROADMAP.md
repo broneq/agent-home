@@ -63,9 +63,10 @@ To watch: a project whose own documents describe the tracker. There the model fo
 
 `triage` decides whether a `reported` issue can go to an agent; `setup` writes the settings it needs. Settled on 2026-12-30:
 
-- Triage decides without a person and ends at `ready-for-agent` or `needs-info`. It never starts the work, closes an issue or splits one. A person moves an issue out of `needs-info`.
+- Triage decides without a person and ends at `ready-for-agent`, `ready-for-human` or `needs-info`. It never starts the work, closes an issue or splits one. A person moves an issue out of `needs-info`.
 - A one-way door and a change that needs an ADR always wait for a person. A decision of somebody with write access, written in the issue, settles the point.
-- It reads the issue and the code only, with `explore` for the facts. Each issue is judged by its own `triager` agent; the main session records the verdicts ([ADR 0009](docs/adr/0009-triage-judges-each-issue-in-its-own-agent.md)). The default branch is refreshed first. An issue whose blocker is not done stays `reported` until a later triage. It does not run anything or reproduce bugs, because it has to be light and fast.
+- It reads the issue and the code only, with `explore` for the facts. Each issue is judged by its own `triager` agent; the main session records the verdicts ([ADR 0009](docs/adr/0009-triage-judges-each-issue-in-its-own-agent.md)). The default branch is refreshed first. An issue whose blocker is not done stays `reported` until a later triage. It does not run the application or reproduce bugs, because it has to be light and fast.
+- `ready-for-human` (2027-01-01) is work with nothing left to answer that an agent cannot do. The `triager` first checks with a read-only call whether it has the access; the comment carries the answer. It came from real use: two checks after a deployment sat in `needs-info` with no question to answer.
 - A project either keeps its statuses in a GitHub project or in labels, never in both.
 - Only the user starts either skill.
 
@@ -74,7 +75,7 @@ Compared with the plain model on one repository with seven issues (`evals/triage
 Left out on purpose; add one only when its absence hurts:
 
 - **A second agent that attacks the verdict.**
-- **A status for work that only a person can do.** It is a question in `needs-info`.
+- **A status for issues that wait for a date.**
 
 Not done yet: a trial with statuses in a GitHub project, and one on Forgejo.
 

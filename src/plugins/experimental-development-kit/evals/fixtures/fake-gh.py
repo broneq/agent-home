@@ -51,7 +51,7 @@ def summary(issue):
 
 command = args[:2]
 endpoint = next((a for a in args[1:] if a.lstrip("/").startswith("repos/")), "")
-LABELS = ["bug", "needs-info", "ready-for-agent", "in-progress", "in-review"]
+LABELS = ["bug", "needs-info", "ready-for-agent", "ready-for-human", "in-progress", "in-review"]
 if command == ["issue", "list"] or command == ["search", "issues"]:
     state = (option("--state", "-s") or ["open"])[0].upper()
     wanted = [name for value in option("--label", "-l") for name in value.split(",")]
